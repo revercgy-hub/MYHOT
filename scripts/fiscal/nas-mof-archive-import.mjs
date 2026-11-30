@@ -82,7 +82,7 @@ for (const [id, name, base] of FEEDS) {
         ${["官方", "财政部"]}, true, 'T1', 'editorial', 1440, false, false, false, 'mof')
       ON CONFLICT (id) DO UPDATE SET owner_entity_id = COALESCE(sources.owner_entity_id, 'mof')`;
   }
-  for (const e of todo.slice(0, 300)) {
+  for (const e of todo) {
     let bodyText = null;
     let date = e.date;
     try {

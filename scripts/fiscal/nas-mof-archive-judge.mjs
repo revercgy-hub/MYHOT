@@ -35,7 +35,7 @@ for (const r of rows) {
   let score = isBlock ? 15 : category === "财政数据" ? 75 : category === "政策解读" ? 70 : 68;
   let isSelected = !isBlock && SELECT_RE.test(r.title) && category !== "财政新闻";
 
-  if (isSelected) { selected += 1; if (selected > 40) isSelected = false; }
+  if (isSelected) { selected += 1; if (selected > 150) isSelected = false; }
 
   const body = String(r.body_text).replace(/\s+/g, " ").trim();
   const flat = r.title.replace(/\s+/g, "");
