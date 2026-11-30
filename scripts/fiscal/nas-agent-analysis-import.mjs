@@ -33,11 +33,19 @@ for (const r of rows) {
       AND raw->'_aihotBodyExtraction'->>'state' = 'pending_parse'`;
   }
 
+  // Topic membership rides on tags. A company topic matches only `entity:<owner_entity_id>`, so the
+  // publisher of the source has to be attached here — otherwise every company topic counts zero no
+  // matter how much content the site holds.
+  const [owner] = await sql`
+    SELECT s.owner_entity_id FROM articles a JOIN sources s ON s.id = a.source_id WHERE a.id = ${r.id}`;
+  const tags = [...(r.tags ?? [])];
+  if (owner?.owner_entity_id) tags.push(`entity:${owner.owner_entity_id}`);
+
   await sql`
     INSERT INTO analyses (article_id, input_revision, origin, model, prompt_version, receipt_ids,
       relevance, category, tags, subjects, title_zh, summary_zh, reason_zh, score, selected, output)
     VALUES (${r.id}, ${a.revision}, 'model', 'workbuddy-agent', 'workbuddy-judge-v1', ${[]}::bigint[],
-      ${r.relevance}, ${r.category ?? null}, ${(r.tags ?? [])}::text[], ${(r.subjects ?? [])}::text[],
+      ${r.relevance}, ${r.category ?? null}, ${tags}::text[], ${(r.subjects ?? [])}::text[],
       ${r.title_zh ?? null}, ${r.summary_zh ?? null}, ${r.reason ?? null},
       ${typeof r.score === "number" ? r.score : null}, ${!!r.selected}, ${sql.json({ by: "workbuddy-agent" })})
     ON CONFLICT DO NOTHING`;

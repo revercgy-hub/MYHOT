@@ -22,288 +22,568 @@
       "name": "财政部",
       "group": "company",
       "entityId": "mof",
-      "tags": ["财政部", "entity:mof"],
+      "tags": [
+        "财政部",
+        "entity:mof"
+      ],
       "definition": "财政部发布的政策制度、预算管理、财政收支、政府债务、财政金融协同与财会监督动态。",
-      "related": ["mof-budget", "fiscal-policy", "government-debt"]
+      "related": [
+        "mof-budget",
+        "fiscal-policy",
+        "government-debt"
+      ]
     },
     {
       "slug": "mof-budget",
       "name": "财政部预算司",
       "group": "company",
       "entityId": "mof-budget",
-      "tags": ["财政部预算司", "entity:mof-budget"],
+      "tags": [
+        "财政部预算司",
+        "entity:mof-budget"
+      ],
       "definition": "跟踪预算司涉及的预算制度、预算管理、转移支付、预算绩效与财政科学管理信息。",
-      "related": ["mof", "fiscal-policy", "local-finance"]
+      "related": [
+        "mof",
+        "fiscal-policy",
+        "local-finance"
+      ]
     },
     {
       "slug": "mof-finance",
       "name": "财政部金融司",
       "group": "company",
       "entityId": "mof-finance",
-      "tags": ["财政部金融司", "entity:mof-finance"],
+      "tags": [
+        "财政部金融司",
+        "entity:mof-finance"
+      ],
       "definition": "跟踪财政金融协同、政府性融资担保、政府投资基金和国有金融资本等工作。",
-      "related": ["mof", "fiscal-finance", "government-funds"]
+      "related": [
+        "mof",
+        "fiscal-finance",
+        "government-funds"
+      ]
     },
     {
       "slug": "mof-accounting",
       "name": "财政部会计司",
       "group": "company",
       "entityId": "mof-accounting",
-      "tags": ["财政部会计司", "entity:mof-accounting"],
+      "tags": [
+        "财政部会计司",
+        "entity:mof-accounting"
+      ],
       "definition": "跟踪政府会计、企业会计准则、注册会计师行业与会计信息质量相关工作。",
-      "related": ["mof", "accounting-supervision", "accounting-standards"]
+      "related": [
+        "mof",
+        "accounting-supervision",
+        "accounting-standards"
+      ]
     },
     {
       "slug": "pboc",
       "name": "中国人民银行",
       "group": "company",
       "entityId": "pboc",
-      "tags": ["中国人民银行", "entity:pboc"],
+      "tags": [
+        "中国人民银行",
+        "entity:pboc"
+      ],
       "definition": "跟踪货币政策、金融统计、支付体系、宏观审慎和金融稳定相关政策与数据。",
-      "related": ["monetary-policy", "financial-data", "financial-regulation"]
+      "related": [
+        "monetary-policy",
+        "financial-data",
+        "financial-regulation"
+      ]
     },
     {
       "slug": "nfsa",
       "name": "金融监管总局",
       "group": "company",
-      "entityId": "nfsa",
-      "tags": ["国家金融监督管理总局", "entity:nfsa"],
+      "entityId": "nfra",
+      "tags": [
+        "国家金融监督管理总局",
+        "entity:nfra"
+      ],
       "definition": "跟踪银行保险机构监管规则、监管措施、机构改革和金融风险处置。",
-      "related": ["financial-regulation", "regulatory-actions", "financial-risk"]
+      "related": [
+        "financial-regulation",
+        "regulatory-actions",
+        "financial-risk"
+      ]
     },
     {
       "slug": "csrc",
       "name": "中国证监会",
       "group": "company",
       "entityId": "csrc",
-      "tags": ["中国证监会", "entity:csrc"],
+      "tags": [
+        "中国证监会",
+        "entity:csrc"
+      ],
       "definition": "跟踪资本市场监管规则、执法处罚、市场制度改革及其对财政金融管理的影响。",
-      "related": ["financial-regulation", "regulatory-actions", "financial-risk"]
+      "related": [
+        "financial-regulation",
+        "regulatory-actions",
+        "financial-risk"
+      ]
     },
     {
       "slug": "safe",
       "name": "国家外汇管理局",
       "group": "company",
       "entityId": "safe",
-      "tags": ["国家外汇管理局", "entity:safe"],
+      "tags": [
+        "国家外汇管理局",
+        "entity:safe"
+      ],
       "definition": "跟踪外汇管理制度、跨境资金流动、国际收支和外汇市场运行信息。",
-      "related": ["monetary-policy", "financial-data", "financial-risk"]
+      "related": [
+        "monetary-policy",
+        "financial-data",
+        "financial-risk"
+      ]
     },
     {
       "slug": "audit-office",
       "name": "审计署",
       "group": "company",
       "entityId": "audit-office",
-      "tags": ["审计署", "entity:audit-office"],
+      "tags": [
+        "审计署",
+        "entity:audit-office"
+      ],
       "definition": "跟踪财政预算执行、重大项目、政府债务与公共资金审计监督信息。",
-      "related": ["accounting-supervision", "government-debt", "local-finance"]
+      "related": [
+        "accounting-supervision",
+        "government-debt",
+        "local-finance"
+      ]
     },
     {
       "slug": "ndrc",
       "name": "国家发展改革委",
       "group": "company",
       "entityId": "ndrc",
-      "tags": ["国家发展改革委", "entity:ndrc"],
+      "tags": [
+        "国家发展改革委",
+        "entity:ndrc"
+      ],
       "definition": "跟踪涉及宏观政策、政府投资、投融资机制与财政金融协同的国家发展改革信息。",
-      "related": ["fiscal-finance", "government-funds", "fiscal-policy"]
+      "related": [
+        "fiscal-finance",
+        "government-funds",
+        "fiscal-policy"
+      ]
     },
     {
       "slug": "fujian-finance",
       "name": "福建财政",
       "group": "company",
       "entityId": "fujian-finance",
-      "tags": ["福建省财政厅", "entity:fujian-finance"],
+      "tags": [
+        "福建省财政厅",
+        "entity:fujian-finance"
+      ],
       "definition": "跟踪福建省财政政策、预算管理、政府债务、财政金融协同与地方改革实践。",
-      "related": ["xiamen-finance", "local-finance", "government-debt"]
+      "related": [
+        "xiamen-finance",
+        "local-finance",
+        "government-debt"
+      ]
     },
     {
       "slug": "xiamen-finance",
       "name": "厦门财政",
       "group": "company",
       "entityId": "xiamen-finance",
-      "tags": ["厦门市财政局", "entity:xiamen-finance"],
+      "tags": [
+        "厦门市财政局",
+        "entity:xiamen-finance"
+      ],
       "definition": "跟踪厦门市预算、财政收支、政府债务、财政金融协同和财政管理实践。",
-      "related": ["fujian-finance", "local-finance", "fiscal-policy"]
+      "related": [
+        "fujian-finance",
+        "local-finance",
+        "fiscal-policy"
+      ]
     },
     {
       "slug": "pboc-xiamen",
       "name": "人民银行厦门市分行",
       "group": "company",
       "entityId": "pboc-xiamen",
-      "tags": ["人民银行厦门市分行", "entity:pboc-xiamen"],
+      "tags": [
+        "人民银行厦门市分行",
+        "entity:pboc-xiamen"
+      ],
       "definition": "跟踪厦门地区货币信贷、金融统计、跨境金融与金融服务实体经济相关信息。",
-      "related": ["pboc", "xiamen-finance", "monetary-policy"]
+      "related": [
+        "pboc",
+        "xiamen-finance",
+        "monetary-policy"
+      ]
     },
     {
       "slug": "nfsa-xiamen",
       "name": "金融监管总局厦门监管局",
       "group": "company",
-      "entityId": "nfsa-xiamen",
-      "tags": ["国家金融监督管理总局厦门监管局", "entity:nfsa-xiamen"],
+      "entityId": "nfra-xiamen",
+      "tags": [
+        "国家金融监督管理总局厦门监管局",
+        "entity:nfra-xiamen"
+      ],
       "definition": "跟踪厦门银行保险业监管规则、监管处罚、风险处置和地方金融服务动态。",
-      "related": ["nfsa", "xiamen-finance", "financial-regulation"]
+      "related": [
+        "nfsa",
+        "xiamen-finance",
+        "financial-regulation"
+      ]
     },
     {
       "slug": "xiamen-csrc",
       "name": "厦门证监局",
       "group": "company",
       "entityId": "csrc-xiamen",
-      "tags": ["厦门证监局", "entity:csrc-xiamen"],
+      "tags": [
+        "厦门证监局",
+        "entity:csrc-xiamen"
+      ],
       "definition": "跟踪厦门辖区资本市场监管、证券期货执法和投资者保护动态。",
-      "related": ["csrc", "xiamen-finance", "regulatory-actions"]
+      "related": [
+        "csrc",
+        "xiamen-finance",
+        "regulatory-actions"
+      ]
     },
     {
       "slug": "safe-xiamen",
       "name": "外汇局厦门市分局",
       "group": "company",
       "entityId": "safe-xiamen",
-      "tags": ["外汇局厦门市分局", "entity:safe-xiamen"],
+      "tags": [
+        "外汇局厦门市分局",
+        "entity:safe-xiamen"
+      ],
       "definition": "跟踪厦门地区外汇管理、跨境资金流动与便利化改革实践。",
-      "related": ["safe", "pboc-xiamen", "local-finance"]
+      "related": [
+        "safe",
+        "pboc-xiamen",
+        "local-finance"
+      ]
     },
     {
       "slug": "government-debt",
       "name": "政府债务",
       "group": "field",
-      "tags": ["政府债务", "债务风险"],
+      "tags": [
+        "政府债务",
+        "债务风险"
+      ],
       "definition": "地方政府债务、存量债务管理、风险监测、融资平台和债务风险处置。",
-      "related": ["special-bonds", "debt-resolution", "fiscal-policy"]
+      "related": [
+        "special-bonds",
+        "debt-resolution",
+        "fiscal-policy"
+      ]
     },
     {
       "slug": "special-bonds",
       "name": "专项债",
       "group": "field",
-      "tags": ["专项债", "专项债资产"],
+      "tags": [
+        "专项债",
+        "专项债资产"
+      ],
       "definition": "地方政府专项债券的发行使用、项目管理、资产形成、偿还和绩效信息。",
-      "related": ["government-debt", "government-funds", "local-finance"]
+      "related": [
+        "government-debt",
+        "government-funds",
+        "local-finance"
+      ]
     },
     {
       "slug": "debt-resolution",
       "name": "化债与融资平台",
       "group": "field",
-      "tags": ["化债", "隐性债务", "融资平台"],
+      "tags": [
+        "化债",
+        "隐性债务",
+        "融资平台"
+      ],
       "definition": "隐性债务化解、融资平台转型、置换与再融资安排以及相关制度进展。",
-      "related": ["government-debt", "special-bonds", "local-finance"]
+      "related": [
+        "government-debt",
+        "special-bonds",
+        "local-finance"
+      ]
     },
     {
       "slug": "fiscal-policy",
       "name": "财政政策与预算",
       "group": "field",
-      "tags": ["预算管理", "财政收支", "转移支付", "财政体制", "零基预算", "预算绩效", "税费政策"],
+      "tags": [
+        "预算管理",
+        "财政收支",
+        "转移支付",
+        "财政体制",
+        "零基预算",
+        "预算绩效",
+        "税费政策"
+      ],
       "definition": "跟踪财政收支、预算制度、转移支付、税费政策、预算绩效和财政科学管理变化。",
-      "related": ["government-debt", "fiscal-finance", "local-finance"]
+      "related": [
+        "government-debt",
+        "fiscal-finance",
+        "local-finance"
+      ]
     },
     {
       "slug": "fiscal-finance",
       "name": "财政金融协同",
       "group": "field",
-      "tags": ["财政贴息", "政府性融资担保", "普惠金融", "财政金融", "国有金融资本"],
+      "tags": [
+        "财政贴息",
+        "政府性融资担保",
+        "普惠金融",
+        "财政金融",
+        "国有金融资本"
+      ],
       "definition": "跟踪财政工具与金融资源协同支持实体经济、科技创新和风险分担的政策实践。",
-      "related": ["government-funds", "government-debt", "monetary-policy"]
+      "related": [
+        "government-funds",
+        "government-debt",
+        "monetary-policy"
+      ]
     },
     {
       "slug": "government-funds",
       "name": "政府投资基金",
       "group": "field",
-      "tags": ["政府投资基金", "政府投资", "PPP", "REITs"],
+      "tags": [
+        "政府投资基金",
+        "政府投资",
+        "PPP",
+        "REITs"
+      ],
       "definition": "政府投资基金、政府投资、PPP、基础设施 REITs 与存量资产盘活相关政策和实践。",
-      "related": ["fiscal-finance", "fiscal-policy", "local-finance"]
+      "related": [
+        "fiscal-finance",
+        "fiscal-policy",
+        "local-finance"
+      ]
     },
     {
       "slug": "financial-regulation",
       "name": "金融监管",
       "group": "field",
-      "tags": ["银行监管", "保险监管", "资本市场监管", "外汇管理", "监管动态"],
+      "tags": [
+        "银行监管",
+        "保险监管",
+        "资本市场监管",
+        "外汇管理",
+        "监管动态"
+      ],
       "definition": "银行、保险、证券和外汇监管制度、检查执法及监管协调机制变化。",
-      "related": ["regulatory-actions", "financial-risk", "monetary-policy"]
+      "related": [
+        "regulatory-actions",
+        "financial-risk",
+        "monetary-policy"
+      ]
     },
     {
       "slug": "accounting-supervision",
       "name": "财会监督",
       "group": "field",
-      "tags": ["财会监督", "内部控制", "注册会计师", "金融企业财务"],
+      "tags": [
+        "财会监督",
+        "内部控制",
+        "注册会计师",
+        "金融企业财务"
+      ],
       "definition": "财政、会计与审计监督，内部控制、金融企业财务和会计信息质量相关工作。",
-      "related": ["accounting-standards", "fiscal-policy", "research"]
+      "related": [
+        "accounting-standards",
+        "fiscal-policy",
+        "research"
+      ]
     },
     {
       "slug": "accounting-standards",
       "name": "会计准则与政府会计",
       "group": "field",
-      "tags": ["会计准则", "内部控制", "注册会计师"],
+      "tags": [
+        "会计准则",
+        "内部控制",
+        "注册会计师"
+      ],
       "definition": "跟踪企业会计准则、政府会计制度、注册会计师行业和会计信息披露要求。",
-      "related": ["accounting-supervision", "mof-accounting", "research"]
+      "related": [
+        "accounting-supervision",
+        "mof-accounting",
+        "research"
+      ]
     },
     {
       "slug": "monetary-policy",
       "name": "货币政策",
       "group": "field",
-      "tags": ["货币政策", "公开市场", "LPR", "利率", "汇率", "宏观审慎"],
+      "tags": [
+        "货币政策",
+        "公开市场",
+        "LPR",
+        "利率",
+        "汇率",
+        "宏观审慎"
+      ],
       "definition": "跟踪货币政策工具、利率与汇率、流动性、信贷和宏观审慎政策信息。",
-      "related": ["financial-data", "financial-risk", "fiscal-finance"]
+      "related": [
+        "financial-data",
+        "financial-risk",
+        "fiscal-finance"
+      ]
     },
     {
       "slug": "financial-risk",
       "name": "金融风险",
       "group": "field",
-      "tags": ["金融风险", "不良资产", "拨备", "风险处置", "风险事件"],
+      "tags": [
+        "金融风险",
+        "不良资产",
+        "拨备",
+        "风险处置",
+        "风险事件"
+      ],
       "definition": "跟踪金融风险监测、重点机构风险处置、不良资产、拨备与金融稳定动态。",
-      "related": ["financial-regulation", "government-debt", "monetary-policy"]
+      "related": [
+        "financial-regulation",
+        "government-debt",
+        "monetary-policy"
+      ]
     },
     {
       "slug": "local-finance",
       "name": "福建厦门与地方财政",
       "group": "field",
-      "tags": ["福建", "厦门", "地方财政", "地方实践"],
+      "tags": [
+        "福建",
+        "厦门",
+        "地方财政",
+        "地方实践"
+      ],
       "definition": "关注福建、厦门财政金融工作，也收录对地方管理具有较强参考价值的改革实践。",
-      "related": ["fujian-finance", "xiamen-finance", "government-debt"]
+      "related": [
+        "fujian-finance",
+        "xiamen-finance",
+        "government-debt"
+      ]
     },
     {
       "slug": "policy-releases",
       "name": "政策发布",
       "group": "genre",
-      "tags": ["政策发布", "制度规则"],
+      "tags": [
+        "政策发布",
+        "制度规则"
+      ],
       "definition": "财政金融主管和监管部门正式发布的政策、制度、办法、通知及实施安排。",
-      "related": ["fiscal-policy", "financial-regulation", "government-debt"]
+      "related": [
+        "fiscal-policy",
+        "financial-regulation",
+        "government-debt"
+      ]
     },
     {
       "slug": "fiscal-data",
       "name": "财政数据",
       "group": "genre",
-      "tags": ["财政数据"],
+      "tags": [
+        "财政数据"
+      ],
       "definition": "财政收支、预算执行、税费、转移支付和政府债务等权威统计数据。",
-      "related": ["financial-data", "fiscal-policy", "government-debt"]
+      "related": [
+        "financial-data",
+        "fiscal-policy",
+        "government-debt"
+      ]
     },
     {
       "slug": "financial-data",
       "name": "金融数据",
       "group": "genre",
-      "tags": ["金融数据", "社融", "信贷"],
+      "tags": [
+        "金融数据",
+        "社融",
+        "信贷"
+      ],
       "definition": "货币、信贷、社会融资规模、外汇和金融业运行等权威统计数据。",
-      "related": ["fiscal-data", "monetary-policy", "financial-risk"]
+      "related": [
+        "fiscal-data",
+        "monetary-policy",
+        "financial-risk"
+      ]
     },
     {
       "slug": "regulatory-actions",
       "name": "监管处罚与执法",
       "group": "genre",
-      "tags": ["监管处罚", "监管动态", "风险事件"],
+      "tags": [
+        "监管处罚",
+        "监管动态",
+        "风险事件"
+      ],
       "definition": "金融监管检查、行政处罚、执法结果和具有制度影响的风险处置进展。",
-      "related": ["financial-regulation", "financial-risk", "nfsa"]
+      "related": [
+        "financial-regulation",
+        "financial-risk",
+        "nfsa"
+      ]
     },
     {
       "slug": "local-practices",
       "name": "地方实践",
       "group": "genre",
-      "tags": ["地方实践", "政策解读"],
+      "tags": [
+        "地方实践",
+        "政策解读"
+      ],
       "definition": "福建厦门及其他地区可供财政金融管理和监管工作借鉴的改革实践。",
-      "related": ["local-finance", "fujian-finance", "xiamen-finance"]
+      "related": [
+        "local-finance",
+        "fujian-finance",
+        "xiamen-finance"
+      ]
     },
     {
       "slug": "research",
       "name": "政策研究与解读",
       "group": "genre",
-      "tags": ["研究报告", "政策解读"],
+      "tags": [
+        "研究报告",
+        "政策解读"
+      ],
       "definition": "权威政策解读、财政金融研究、数据分析和可复用的管理经验。",
-      "related": ["fiscal-policy", "accounting-supervision", "financial-risk"]
+      "related": [
+        "fiscal-policy",
+        "accounting-supervision",
+        "financial-risk"
+      ]
+    },
+    {
+      "slug": "stats",
+      "name": "国家统计局",
+      "group": "company",
+      "entityId": "stats",
+      "tags": [
+        "国家统计局",
+        "entity:stats"
+      ],
+      "definition": "国家统计局发布的月度与季度经济数据、统计公报、统计标准以及统计督察动态。",
+      "related": [
+        "fiscal-data",
+        "financial-data"
+      ]
     }
   ]
 }
