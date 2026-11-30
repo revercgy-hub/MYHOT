@@ -8,6 +8,13 @@ import { sql, closeDb } from "@aihot/backend/db";
 import { upsertMaterial } from "@aihot/backend/content/materials";
 
 const FEEDS = [
+  // Ministry of Finance proper: policy, interpretation, notices, data and the gazette.
+  ["mof-news", "财政部·财政新闻", "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/"],
+  ["mof-policy", "财政部·政策发布", "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/"],
+  ["mof-interpret", "财政部·政策解读", "https://www.mof.gov.cn/zhengwuxinxi/zhengcejiedu/"],
+  ["mof-notices", "财政部·通知通告", "https://www.mof.gov.cn/gkml/bulinggonggao/tongzhitonggao/"],
+  ["mof-data", "财政部·财政数据", "https://www.mof.gov.cn/gkml/caizhengshuju/"],
+  ["mof-gazette", "财政部·财政文告", "https://www.mof.gov.cn/gkml/caizhengwengao/"],
   // Audit office: the announcement column carries the audit result reports, the news columns carry
   // the annual central budget execution audit findings.
   ["audit-announcements", "审计署·公告及解读", "https://www.audit.gov.cn/n5/n25/index.html"],
@@ -49,7 +56,7 @@ const FEEDS = [
 ];
 
 const DATE_RE = /(20\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})/;
-const BODY = [".news_content", "#fontzoom", ".art-con", "#con_con", ".zsy_comain", ".TRS_UEDITOR", ".TRS_Editor", ".my_doccontent", ".content_detail", "#zoom", ".article-content",
+const BODY = [".TRS_Editor", ".news_content", "#fontzoom", ".art-con", "#con_con", ".zsy_comain", ".TRS_UEDITOR", ".TRS_Editor", ".my_doccontent", ".content_detail", "#zoom", ".article-content",
   ".Custom_UnionStyle", ".detail", ".view", ".content", ".article", "#content", ".zwgk_content", ".xl_content"];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const args = process.argv.slice(2);
