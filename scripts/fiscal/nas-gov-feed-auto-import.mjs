@@ -8,6 +8,11 @@ import { sql, closeDb } from "@aihot/backend/db";
 import { upsertMaterial } from "@aihot/backend/content/materials";
 
 const FEEDS = [
+  // Audit office: the announcement column carries the audit result reports, the news columns carry
+  // the annual central budget execution audit findings.
+  ["audit-announcements", "审计署·公告及解读", "https://www.audit.gov.cn/n5/n25/index.html"],
+  ["audit-news", "审计署·审计要闻", "https://www.audit.gov.cn/n4/n19/index.html"],
+  ["audit-dynamics", "审计署·审计动态", "https://www.audit.gov.cn/n4/n20/index.html"],
   // Central agencies: these pass relevance almost every time, unlike the bureau work logs.
   ["csrc-rules", "中国证监会·规章", "http://www.csrc.gov.cn/csrc/c101954/zdyw.shtml"],
   ["csrc-news", "中国证监会·新闻发布", "http://www.csrc.gov.cn/csrc/c100028/common_list.shtml"],
@@ -62,15 +67,17 @@ const parseDate = (s) => {
   return m ? new Date(`${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}T00:00:00+08:00`) : null;
 };
 
-/** Pick the list container whose direct children are the most dated, link-bearing items. */
+/** Pick the list container whose direct children are the most dated, link-bearing items.
+ *  Some portals (the audit office among them) lay items out as a flat run of anchors or as a
+ *  definition list, so the child selector covers li/tr/dd and bare anchors. */
 function inferList($) {
   let best = null;
-  $("ul, table, div").each((_, el) => {
-    const kids = $(el).children("li, tr");
+  $("ul, table, div, dl, span").each((_, el) => {
+    const kids = $(el).children("li, tr, dd, dl, a[href]");
     if (kids.length < 5) return;
     let dated = 0, linked = 0;
     kids.each((__, k) => {
-      const a = $(k).find("a[href]").first();
+      const a = $(k).is("a") ? $(k) : $(k).find("a[href]").first();
       if ((a.attr("href") || "") && (a.text() || "").trim().length >= 8) linked += 1;
       if (DATE_RE.test($(k).text())) dated += 1;
     });
@@ -100,8 +107,8 @@ for (const [id, name, url] of FEEDS) {
     row.dated = pick.dated;
 
     const entries = [];
-    $(pick.el).children("li, tr").each((_, k) => {
-      const a = $(k).find("a[href]").first();
+    $(pick.el).children("li, tr, dd, dl, a[href]").each((_, k) => {
+      const a = $(k).is("a") ? $(k) : $(k).find("a[href]").first();
       const title = (a.attr("title") || a.text() || "").replace(/\s+/g, " ").trim();
       const href = a.attr("href") || "";
       if (title.length < 8 || !href || /^javascript:/i.test(href)) return;
