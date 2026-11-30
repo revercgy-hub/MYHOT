@@ -584,6 +584,66 @@
         "fiscal-data",
         "financial-data"
       ]
+    },
+    {
+      "slug": "mofcom",
+      "name": "商务部",
+      "group": "company",
+      "entityId": "mofcom",
+      "tags": [
+        "商务部",
+        "entity:mofcom"
+      ],
+      "definition": "商务部发布的对外贸易、外资、对外投资合作与消费促进政策，以及商务运行数据。",
+      "related": [
+        "policy-releases",
+        "fiscal-finance"
+      ]
+    },
+    {
+      "slug": "miit",
+      "name": "工业和信息化部",
+      "group": "company",
+      "entityId": "miit",
+      "tags": [
+        "工业和信息化部",
+        "entity:miit"
+      ],
+      "definition": "工业和信息化部发布的产业政策、行业规范条件、中小企业与数字化转型政策。",
+      "related": [
+        "policy-releases",
+        "fiscal-finance"
+      ]
+    },
+    {
+      "slug": "sasac",
+      "name": "国务院国资委",
+      "group": "company",
+      "entityId": "sasac",
+      "tags": [
+        "国务院国资委",
+        "entity:sasac"
+      ],
+      "definition": "国务院国资委发布的中央企业监管规章、违规经营追责、国资交易规则与央企改革发展政策。",
+      "related": [
+        "policy-releases",
+        "fiscal-finance"
+      ]
+    },
+    {
+      "slug": "customs",
+      "name": "海关总署",
+      "group": "company",
+      "entityId": "customs",
+      "tags": [
+        "海关总署",
+        "entity:customs"
+      ],
+      "definition": "海关总署发布的通关监管、关税征管、进出口统计与贸易便利化政策。",
+      "related": [
+        "policy-releases",
+        "fiscal-finance"
+      ]
     }
   ]
 }

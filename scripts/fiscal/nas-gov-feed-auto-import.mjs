@@ -13,6 +13,13 @@ const FEEDS = [
   ["audit-announcements", "审计署·公告及解读", "https://www.audit.gov.cn/n5/n25/index.html"],
   ["audit-news", "审计署·审计要闻", "https://www.audit.gov.cn/n4/n19/index.html"],
   ["audit-dynamics", "审计署·审计动态", "https://www.audit.gov.cn/n4/n20/index.html"],
+  // Other ministries with usable policy columns.
+  ["mofcom-news", "商务部·新闻发布", "http://www.mofcom.gov.cn/xwfb/index.html"],
+  ["mofcom-interpret", "商务部·政策解读", "http://www.mofcom.gov.cn/zwgk/zcjd/index.html"],
+  ["miit-news", "工业和信息化部·新闻发布", "https://www.miit.gov.cn/xwfb/xwfbh/index.html"],
+  ["sasac-open", "国务院国资委·政务公开", "http://www.sasac.gov.cn/n2588035/index.html"],
+  ["sasac-news", "国务院国资委·新闻发布", "http://www.sasac.gov.cn/n2588025/n2588119/index.html"],
+  ["customs-news", "海关总署·新闻发布", "http://www.customs.gov.cn/customs/xwfb34/index.html"],
   // Central agencies: these pass relevance almost every time, unlike the bureau work logs.
   ["csrc-rules", "中国证监会·规章", "http://www.csrc.gov.cn/csrc/c101954/zdyw.shtml"],
   ["csrc-news", "中国证监会·新闻发布", "http://www.csrc.gov.cn/csrc/c100028/common_list.shtml"],
@@ -42,7 +49,7 @@ const FEEDS = [
 ];
 
 const DATE_RE = /(20\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})/;
-const BODY = [".news_content", "#fontzoom", ".TRS_UEDITOR", ".TRS_Editor", ".my_doccontent", ".content_detail", "#zoom", ".article-content",
+const BODY = [".news_content", "#fontzoom", ".art-con", "#con_con", ".zsy_comain", ".TRS_UEDITOR", ".TRS_Editor", ".my_doccontent", ".content_detail", "#zoom", ".article-content",
   ".Custom_UnionStyle", ".detail", ".view", ".content", ".article", "#content", ".zwgk_content", ".xl_content"];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const args = process.argv.slice(2);
