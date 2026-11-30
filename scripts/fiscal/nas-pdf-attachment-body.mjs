@@ -25,6 +25,7 @@ const rows = await sql`
   WHERE body_status = 'ok'
     AND length(coalesce(body_text,'')) < 400
     AND coalesce(body_text,'') ~ '附件'
+    AND NOT (coalesce(raw, '{}'::jsonb) ? '_wbPdfAttempt')
   ORDER BY discovered_at DESC
   LIMIT ${limit}`;
 console.log(JSON.stringify({ targets: rows.length, dry }));
@@ -91,6 +92,15 @@ for (const r of rows) {
 }
 
 const ok = results.filter((x) => x.appended > 0).length;
+// Stamp every attempt so a page with no PDF, or a scanned PDF with no text layer, is not re-fetched
+// every single morning — the queue only grows and each retry costs a page fetch plus two downloads.
+for (const item of results) {
+  if (dry) continue;
+  await sql`
+    UPDATE articles
+    SET raw = coalesce(raw, '{}'::jsonb) || ${sql.json({ _wbPdfAttempt: new Date().toISOString() })}
+    WHERE id = ${item.id}`;
+}
 console.log(JSON.stringify({ finished: true, total: results.length, recovered: ok, detail: results }, null, 1));
 await closeDb().catch(() => {});
 process.exit(0);
