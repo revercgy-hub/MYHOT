@@ -1,5 +1,23 @@
 # 项目状态
 
+## 2026-12-12 18:46 北京时间 · 热点榜
+
+```text
+CURRENT_BRANCH=feat/fiscal-finance-hot
+CURRENT_SHA=0f98f061350c27186c36edd92c1d013b9902baf7
+BASE_SHA=589f79eff09470b31ba8a7f1d9eb62d36ff2be6c
+WORKSPACE=D:\AI-work\MYHOT\AIHOT
+STAGE=NAS Staging 公开试运行，heat-v3-policy 已上线
+GATE=Gate 2 有界试点通过，Gate 3 CHANGES_REQUIRED，Gate 4/5 待验
+REVIEW=内外网榜首、摘要、首页、详情、公开接口与采集预检通过
+BLOCKERS=既有精选独立复验待完成，旧 OCR 计时用例全套失败后单项复跑通过
+COMPLETED=近期政策排序、重复报道限制、公开摘要展示、榜单 36 发布
+IN_PROGRESS=等待下一次自然热点刷新
+NEXT=核对 WorkBuddy 与 NAS 刷新均使用 v3，观察榜单重复与时效
+```
+
+见[热点榜更新交接](HANDOFFS/HOT_V3_2026-12-12.md)。
+
 ## 2026-12-12 18:13 北京时间 · NAS 更新与 WorkBuddy 交接
 
 ```text
