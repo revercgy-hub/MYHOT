@@ -3,7 +3,8 @@ import { Link, useLoaderData } from "react-router";
 import type { HotEntryView, HotResponse } from "@aihot/contracts/site";
 import { loadOr404 } from "../lib/api.server";
 import { pageMeta } from "../lib/seo";
-import { monthDayTime, shortSourceName } from "../lib/format";
+import { beijingDate, monthDayTime, shortSourceName } from "../lib/format";
+import { PolicySpecialLinks } from "../components/PolicySpecialLinks";
 import { Badge } from "../components/ui/Badge";
 import { EmptyState } from "../components/ui/Page";
 import { IconChevronDown, IconInfo } from "../components/icons";
@@ -255,6 +256,7 @@ export default function HotPage() {
         )}
       </header>
 
+      {hot.computedAt && <PolicySpecialLinks activeDate={beijingDate(hot.computedAt)} />}
       {!lead ? (
         <div className="card rounded-sheet">
           <EmptyState title="暂时没有热点">当前监测窗口内还没有符合条件的政策与监管稿件。</EmptyState>
