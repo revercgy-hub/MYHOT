@@ -1,5 +1,23 @@
 # 项目状态
 
+## 2026-12-12 全站复检
+
+```text
+CURRENT_BRANCH=feat/fiscal-finance-hot
+CURRENT_SHA=b574d69662b7490ba7f2cd742f2b3e6d227e0268
+BASE_SHA=589f79eff09470b31ba8a7f1d9eb62d36ff2be6c
+WORKSPACE=D:\AI-work\MYHOT\AIHOT
+STAGE=NAS Staging 公开试运行
+GATE=Gate 2 有界试点通过，Gate 3 CHANGES_REQUIRED，Gate 4/5 待验
+REVIEW=检查前本地有 44 个已修改文件、64 个未跟踪文件。上述 SHA 仅指 Git 基线。
+BLOCKERS=1113 篇缺当前修订记录，本地目录校验失败，运行版本尚未完整归档
+COMPLETED=内外网各 30 项检查通过，已复核展示条件、数据库、调度和本地测试
+IN_PROGRESS=本轮只读业务审计，未执行数据修复或部署
+NEXT=先保全运行版本并修复写入链路，再核对历史修订与精选放行、复跑全套验收
+```
+
+详见[12 月 12 日全站复检与交接](HANDOFFS/FULL_SITE_AUDIT_2026-12-12.md)。
+
 ## 2026-11-12 三个遗留问题处理（排序 / 无正文 / 精选不生效）
 
 **排序**：materials.ts:100 的 `timelineAt = backfill && publishedAt ? publishedAt : discoveredAt` 让积压补采的整批文章落在同一秒，顺序变成处理顺序。改为 `publishedAt ?? discoveredAt`，并修数据（238 篇 articles + 102 条 publications）。**代码改动未部署**，容器仍是旧逻辑。
