@@ -1,5 +1,23 @@
 # 项目状态
 
+## 2026-12-12 修订修复后
+
+```text
+CURRENT_BRANCH=feat/fiscal-finance-hot
+CURRENT_SHA=a544b1ba04f580e17a23c94eda457a5e6fc9469a
+BASE_SHA=589f79eff09470b31ba8a7f1d9eb62d36ff2be6c
+WORKSPACE=D:\AI-work\MYHOT\AIHOT
+STAGE=NAS Staging 公开试运行
+GATE=Gate 2 有界试点通过，Gate 3 CHANGES_REQUIRED，Gate 4/5 待验
+REVIEW=SHA 指本轮代码提交。NAS 仅更新采集和补正文脚本，未替换 Web/API 镜像。
+BLOCKERS=当前精选流程缺独立复验，14 条历史精选未放行，定时任务待自然运行验证
+COMPLETED=归档已有工作，修复目录校验、写入事务和 1113 条当前修订缺口，复核数据和站点
+IN_PROGRESS=观察采集和附件补正文任务
+NEXT=核对下一次 06:30、08:30 日志和修订一致性，复验精选与日报覆盖
+```
+
+见[修复交接](HANDOFFS/P0_REVISION_RECOVERY_2026-12-12.md)。下方为修复前记录。
+
 ## 2026-12-12 全站复检
 
 ```text

@@ -1,6 +1,8 @@
 # 财政金融热点站 · 日常调度总账
 
-最后更新于 2026-12-05。NAS 负责定时采集、备份、日报补刊和热点刷新，WorkBuddy 负责判定、日报编辑、画像标注、晨检和日结。
+最后更新于 2026-12-12。NAS 负责定时采集、备份、日报补刊和热点刷新，WorkBuddy 负责判定、日报编辑、画像标注、晨检和日结。
+
+重装采集时，将 scripts/fiscal/fiscal-profile 下的 pipeline.mjs、collect.mjs 和 scripts/fiscal/nas-fiscal-mirror.mjs 一并放入采集工作区 tools，配套使用 deploy/nas/daily-collect 内的启动和安装脚本。补正文工作区另部署 deploy/nas/refill-entrypoint.sh 和 scripts/fiscal/nas-pdf-attachment-body.mjs，后者放在 tools/pdf-attachment-body.mjs。核对两个计划入口的 SHA-256 和实际 crontab，保留其他任务。详见[修复交接](HANDOFFS/P0_REVISION_RECOVERY_2026-12-12.md)。
 
 站点：`http://192.168.3.100:3221`（NAS staging）
 公网：`https://jgj.789510.xyz:8888`
