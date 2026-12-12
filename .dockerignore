@@ -9,3 +9,11 @@ apps/web/.react-router
 .git
 .github
 *.log
+backups
+.workbuddy
+.claude
+AIHOT
+**/node_modules
+**/.env
+**/.env.*
+**/.data
