@@ -1,5 +1,23 @@
 # 项目状态
 
+## 2026-12-12 21:00 北京时间 · 促内需专题与来源筛选
+
+```text
+CURRENT_BRANCH=feat/fiscal-finance-hot
+CURRENT_SHA=62d09a505bb2cffd77901571e5e101f226c852a4
+BASE_SHA=589f79eff09470b31ba8a7f1d9eb62d36ff2be6c
+WORKSPACE=D:\AI-work\MYHOT\AIHOT
+STAGE=NAS Staging 公开试运行，demand-20261212 已部署
+GATE=Gate 2 有界试点通过，Gate 3 CHANGES_REQUIRED，Gate 4/5 待验
+REVIEW=两端 smoke、来源筛选与恢复、任务预检通过
+BLOCKERS=精选独立复验待完成
+COMPLETED=专题动态入口、促内需专题 18 篇、中央经济工作会议 2 篇
+IN_PROGRESS=跟踪新增稿件
+NEXT=复核 5 篇同名栏目稿的真实标题和重复情况
+```
+
+见[促内需专题交接](HANDOFFS/DEMAND_2026-12-12.md)。
+
 ## 2026-12-12 19:51 北京时间 · 重大政策专题
 
 ```text
