@@ -3,6 +3,7 @@
 //   node scripts/smoke.ts [--base http://localhost:3000]
 import { SITE } from "@aihot/industry/site";
 import { FEATURES } from "@aihot/industry/features";
+import type { PoolResponse } from "@aihot/contracts/site";
 
 const at = process.argv.indexOf("--base");
 const base = (at > 0 ? process.argv[at + 1] : process.env.SITE_URL) ?? "http://localhost:3000";
@@ -49,6 +50,23 @@ async function check(path: string, expect: (res: Response, body: string) => stri
 }
 
 for (const path of PAGES) await check(path, (_res, body) => (body.includes(SITE.name) ? null : `the page does not name ${SITE.name}`));
+// Detect a partial rollout even on an empty database: old servers silently ignore date bounds.
+const range = "from=2024-02-29&to=2024-03-01";
+await check(`/api/site/pool?${range}`, (_res, body) => {
+  const { filters, items } = JSON.parse(body) as PoolResponse;
+  if (filters.from !== "2024-02-29" || filters.to !== "2024-03-01") return "API ignored archive dates";
+  const start = Date.parse("2024-02-29T00:00:00+08:00");
+  const end = Date.parse("2024-03-02T00:00:00+08:00");
+  return items.every(({ timelineAt }) => Date.parse(timelineAt) >= start && Date.parse(timelineAt) < end)
+    ? null : "item outside archive dates";
+});
+await check(`/all?${range}`, (_res, body) => {
+  for (const [name, value] of new URLSearchParams(range)) {
+    const input = body.match(new RegExp(`<input[^>]*type="date"[^>]*name="${name}"[^>]*>`))?.[0];
+    if (!input?.includes(`value="${value}"`)) return `missing archive date ${name}`;
+  }
+  return null;
+});
 for (const [path, type] of MACHINE) await check(path, (res) => (type.test(res.headers.get("content-type") ?? "") ? null : `content-type ${res.headers.get("content-type")}`));
 // MCP: the handshake answers with the site's server name.
 const mcp = await fetch(`${base}/api/mcp`, {

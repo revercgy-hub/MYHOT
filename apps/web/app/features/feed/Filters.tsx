@@ -34,6 +34,34 @@ export function CategoryTabs({ base, category, channel = "all", layoutId, size =
   return <PillTabs items={items} active={active} layoutId={layoutId} label="筛选" size={size} className={className} />;
 }
 
+/** Compact shareable timeline-date filter for /all. */
+export function DateRangeFilter({ from, to, keep = {} }: { from: string | null; to: string | null; keep?: Record<string, string | null> }) {
+  const [params] = useSearchParams();
+  const clearHref = hrefWith("/all", params, { from: null, to: null });
+  const hidden = Object.entries(keep).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null));
+  return (
+    <details open={!!(from || to)} className="group mb-3 rounded-xl border border-line-soft bg-surface px-3 py-2.5 lg:mb-4">
+      <summary className="cursor-pointer list-none text-[13px] font-medium text-ink-2 marker:hidden">
+        <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="inline-block transition-transform group-open:rotate-180">⌄</span>动态日期筛选{(from || to) && <span className="text-[12px] font-normal text-ink-4">{from || "不限"} 至 {to || "不限"}</span>}</span>
+      </summary>
+      <Form key={`${from ?? ""}:${to ?? ""}`} method="get" action="/all" className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
+        {hidden}
+        <label className="flex min-w-0 flex-1 flex-col gap-1 text-[11px] text-ink-4">开始日期
+          <input type="date" name="from" defaultValue={from ?? ""} className="h-10 rounded-lg border border-line-strong bg-surface px-2.5 text-[13px] text-ink" />
+        </label>
+        <label className="flex min-w-0 flex-1 flex-col gap-1 text-[11px] text-ink-4">结束日期
+          <input type="date" name="to" defaultValue={to ?? ""} className="h-10 rounded-lg border border-line-strong bg-surface px-2.5 text-[13px] text-ink" />
+        </label>
+        <div className="flex shrink-0 gap-2">
+          <button type="submit" className="h-10 rounded-full bg-accent px-4 text-[13px] font-medium text-accent-contrast">应用</button>
+          {(from || to) && <Link to={clearHref} className="inline-flex h-10 items-center rounded-full border border-line-strong px-4 text-[13px] text-ink-2">清除日期</Link>}
+        </div>
+      </Form>
+      <p className="mt-2 text-[11px] leading-relaxed text-ink-4">按北京时间筛选动态日期，包含起止两天，也可只填一个日期。</p>
+    </details>
+  );
+}
+
 function useSlashFocus(ref: React.RefObject<HTMLInputElement | null>) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
