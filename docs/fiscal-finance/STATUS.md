@@ -1,5 +1,23 @@
 # 项目状态
 
+## 2026-12-12 19:51 北京时间 · 重大政策专题
+
+```text
+CURRENT_BRANCH=feat/fiscal-finance-hot
+CURRENT_SHA=80161387271082fc0dac646bd01eb2b12eb7dfd2
+BASE_SHA=589f79eff09470b31ba8a7f1d9eb62d36ff2be6c
+WORKSPACE=D:\AI-work\MYHOT\AIHOT
+STAGE=NAS Staging 公开试运行，中央经济工作会议专题上线
+GATE=Gate 2 有界试点通过，Gate 3 CHANGES_REQUIRED，Gate 4/5 待验
+REVIEW=内外网 smoke、桌面及手机宽度专题筛选、任务预检通过
+BLOCKERS=精选独立复验仍待完成
+COMPLETED=会议原文与部委部署各 1 条，热点榜和主题页入口已验证
+IN_PROGRESS=观察后续公开稿件的专题归类
+NEXT=复核解读与地方落实首批命中，检查漏收与误收
+```
+
+见[重大政策专题交接](HANDOFFS/POLICY_SPECIAL_2026-12-12.md)。
+
 ## 2026-12-12 18:46 北京时间 · 热点榜
 
 ```text
