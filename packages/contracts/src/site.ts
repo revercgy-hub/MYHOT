@@ -118,6 +118,23 @@ export interface TimelineResponse {
   generatedAt: string;
 }
 
+export interface PolicySpecialPage {
+  slug: string;
+  name: string;
+  description: string;
+  from: string;
+  to: string;
+  items: Array<{
+    id: string;
+    title: string;
+    summary: string | null;
+    source: string;
+    url: string;
+    timelineAt: string;
+    stage: "original" | "department" | "interpretation" | "local";
+  }>;
+}
+
 export interface PoolResponse {
   filters: TimelineFilters & { q: string | null; tab: "time" | "relevance"; from?: string | null; to?: string | null };
   items: FeedItemSummary[];
