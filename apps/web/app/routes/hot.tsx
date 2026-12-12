@@ -1,7 +1,7 @@
 import { SITE, withSubject } from "@aihot/industry/site";
 import { Link, useLoaderData } from "react-router";
-import type { HotEntryView, HotResponse } from "@aihot/contracts/site";
-import { loadOr404 } from "../lib/api.server";
+import type { HotEntryView, HotResponse, PolicySpecialSummary } from "@aihot/contracts/site";
+import { apiGet, loadOr404 } from "../lib/api.server";
 import { pageMeta } from "../lib/seo";
 import { beijingDate, monthDayTime, shortSourceName } from "../lib/format";
 import { PolicySpecialLinks } from "../components/PolicySpecialLinks";
@@ -13,7 +13,13 @@ import { Faces } from "../features/hot/Faces";
 import { Delta } from "../features/hot/Delta";
 
 export async function loader({ request }: { request: Request }) {
-  return { hot: await loadOr404<HotResponse>("/api/site/hot", { signal: request.signal }) };
+  const today = beijingDate(new Date().toISOString());
+  const [hot, specialResponse] = await Promise.all([
+    loadOr404<HotResponse>("/api/site/hot", { signal: request.signal }),
+    apiGet<{ specials: PolicySpecialSummary[] }>("/api/site/specials", { signal: AbortSignal.any([request.signal, AbortSignal.timeout(2000)]) })
+      .catch((): { specials: PolicySpecialSummary[] } => ({ specials: [] })),
+  ]);
+  return { hot, specials: specialResponse.specials, today };
 }
 
 export function meta() {
@@ -231,7 +237,10 @@ function Row({ e }: { e: HotEntryView }) {
 }
 
 export default function HotPage() {
-  const { hot } = useLoaderData<typeof loader>();
+  const { hot, specials, today } = useLoaderData<typeof loader>();
+  const activeSpecials = specials
+    .filter((special) => special.from <= today && today <= special.to)
+    .slice(0, 2);
   const [lead, ...rest] = hot.entries;
   const runners = rest.slice(0, 2);
   const others = rest.slice(2);
@@ -256,7 +265,7 @@ export default function HotPage() {
         )}
       </header>
 
-      {hot.computedAt && <PolicySpecialLinks activeDate={beijingDate(hot.computedAt)} />}
+      <PolicySpecialLinks specials={activeSpecials} />
       {!lead ? (
         <div className="card rounded-sheet">
           <EmptyState title="暂时没有热点">当前监测窗口内还没有符合条件的政策与监管稿件。</EmptyState>

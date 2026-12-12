@@ -1,6 +1,6 @@
 import { SITE } from "@aihot/industry/site";
 import type { PolicySpecialPage } from "@aihot/contracts/site";
-import { Link, useLoaderData } from "react-router";
+import { Form, Link, useLoaderData } from "react-router";
 import type { Route } from "./+types/policy-special";
 import { loadOr404 } from "../lib/api.server";
 import { beijingDate } from "../lib/format";
@@ -22,7 +22,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const value = searchParams.get("stage");
   const stage = STAGES.some((item) => item.key === value) ? value as Stage : null;
   const page = await loadOr404<PolicySpecialPage>(`/api/site/specials/${encodeURIComponent(params.slug)}`, { signal: request.signal });
-  return { page, stage };
+  const source = searchParams.get("source");
+  return { page, stage, source };
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
@@ -54,9 +55,13 @@ function sourceLink(url: string, label: string) {
 }
 
 export default function PolicySpecialRoute() {
-  const { page, stage } = useLoaderData<typeof loader>();
+  const { page, stage, source } = useLoaderData<typeof loader>();
   const counts = Object.fromEntries(STAGES.map(({ key }) => [key, page.items.filter((item) => item.stage === key).length])) as Record<Stage, number>;
-  const visible = stage ? page.items.filter((item) => item.stage === stage) : page.items;
+  const scoped = stage ? page.items.filter((item) => item.stage === stage) : page.items;
+  const sources = new Map<string, number>();
+  for (const item of scoped) sources.set(item.source, (sources.get(item.source) ?? 0) + 1);
+  const chosen = sources.size > 2 && source && sources.has(source) ? source : "";
+  const visible = chosen ? scoped.filter((item) => item.source === chosen) : scoped;
   const featured = !stage && visible.find((item) => item.stage === "original");
   const base = `/specials/${page.slug}`;
 
@@ -96,6 +101,20 @@ export default function PolicySpecialRoute() {
             </Link>
           ))}
         </nav>
+
+        {sources.size > 2 && (
+          <Form method="get" action={base} preventScrollReset className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
+            {stage && <input type="hidden" name="stage" value={stage} />}
+            <label htmlFor="policy-source" className="text-ink-3">稿件来源</label>
+            <select id="policy-source" name="source" key={JSON.stringify([stage, chosen])} defaultValue={chosen}
+              className="min-w-0 max-w-full rounded-lg border border-line bg-surface px-2 py-2 text-ink">
+              <option value="">全部来源（{sources.size}）</option>
+              {Array.from(sources, ([name, count]) => <option key={name} value={name}>{name}（{count}）</option>)}
+            </select>
+            <button type="submit" className="rounded-lg bg-accent px-3 py-2 font-medium text-white">筛选</button>
+            {chosen && <Link preventScrollReset className="text-accent" to={stage ? `${base}?stage=${stage}` : base}>清除来源</Link>}
+          </Form>
+        )}
 
         {featured && (
           <section aria-labelledby="special-featured" className="mt-5 rounded-2xl border border-accent/25 bg-accent/5 p-5 sm:p-7">

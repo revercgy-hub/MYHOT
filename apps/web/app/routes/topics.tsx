@@ -1,13 +1,18 @@
 import { Link, useLoaderData } from "react-router";
 import { SITE } from "@aihot/industry/site";
-import type { TopicSummary } from "@aihot/contracts/site";
+import type { PolicySpecialSummary, TopicSummary } from "@aihot/contracts/site";
 import { apiGet } from "../lib/api.server";
 import { pageMeta } from "../lib/seo";
 import { EmptyState } from "../components/ui/Page";
 import { PolicySpecialLinks } from "../components/PolicySpecialLinks";
 
 export async function loader({ request }: { request: Request }) {
-  return apiGet<{ topics: TopicSummary[] }>("/api/site/topics", { signal: request.signal });
+  const [topicsResponse, specialResponse] = await Promise.all([
+    apiGet<{ topics: TopicSummary[] }>("/api/site/topics", { signal: request.signal }),
+    apiGet<{ specials: PolicySpecialSummary[] }>("/api/site/specials", { signal: AbortSignal.any([request.signal, AbortSignal.timeout(2000)]) })
+      .catch((): { specials: PolicySpecialSummary[] } => ({ specials: [] })),
+  ]);
+  return { ...topicsResponse, specials: specialResponse.specials };
 }
 
 export function meta() {
@@ -19,7 +24,7 @@ export function headers() {
 }
 
 export default function TopicsPage() {
-  const { topics } = useLoaderData<typeof loader>();
+  const { topics, specials } = useLoaderData<typeof loader>();
   const active = topics.filter((t) => t.allTotal > 0);
   const pending = topics.filter((t) => t.allTotal === 0);
   return (
@@ -30,7 +35,7 @@ export default function TopicsPage() {
           {SITE.topicsPage.description} <span className="num">{active.length}</span> 个主题已有内容。
         </p>
       </header>
-      <PolicySpecialLinks />
+      <PolicySpecialLinks specials={specials} />
       {active.length === 0 && <EmptyState title="主题陆续更新" />}
       {SITE.topicsPage.groups.filter((g) => active.some((t) => t.group === g.key)).map((g) => (
         <section key={g.key} aria-labelledby={`topics-${g.key}`} className="pt-8">
