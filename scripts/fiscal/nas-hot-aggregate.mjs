@@ -26,7 +26,8 @@ const rows = await sql`
   FROM articles a
   JOIN publications p ON p.article_id = a.id AND p.eligible AND p.visibility = 'public'
   JOIN sources s ON s.id = a.source_id
-  WHERE a.timeline_at >= now() - make_interval(days => ${days})`;
+  WHERE a.timeline_at >= now() - make_interval(days => ${days}) AND a.timeline_at <= now()
+    AND (NOT p.selected OR p.visible_after <= now())`;
 console.log(JSON.stringify({ articles: rows.length, days }));
 
 const norm = (s) => s.replace(/[\s“”"'']/g, "").replace(/[（）()]/g, "");
@@ -92,7 +93,7 @@ const out = top.map((e, idx) => {
   return {
     rank: idx + 1,
     storyId: null,
-    storyPublicId: e.rep.id,
+    storyPublicId: null,
     title: e.rep.title,
     heat: e.heat,
     trend: e.breadth >= 2 ? "up" : "flat",

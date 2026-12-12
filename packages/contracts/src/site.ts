@@ -205,7 +205,7 @@ export interface HotParticipant {
 
 export interface HotEntryView {
   rank: number;
-  story: StoryRef;
+  story: { publicId: string | null; title: string };
   heat: number;
   trend: "up" | "down" | "flat" | "new" | "unknown";
   trendPct: number | null;
@@ -316,7 +316,30 @@ export interface ReportCitation {
   available: boolean;
 }
 
+export interface TopicSummary {
+  slug: string;
+  name: string;
+  group: "company" | "field" | "genre";
+  definition: string;
+  total: number;
+  allTotal: number;
+  recent: number;
+  indexable: boolean;
+  latestAt: string | null;
+}
+
+export type TopicMode = "selected" | "all";
+
+export interface TopicPage {
+  topic: TopicSummary & { related: Array<{ slug: string; name: string }> };
+  items: FeedItemSummary[];
+  mode: TopicMode;
+  page: number;
+  pageCount: number;
+}
+
 export interface ReportDetail {
+  editionNote?: string;
   kind: ReportKind;
   key: string;
   title: string;

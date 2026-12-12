@@ -161,8 +161,8 @@ export function buildMcpServer(): McpServer {
       const items = all.items.slice(0, args.limit);
       const lines = [`${SITE.name} 当前热点（${items.length} 个）`, ""];
       for (const t of items) {
-        const publicId = t.links.story.split("/").pop();
-        lines.push(`第 ${t.rank} 名：${t.title}`, `信源：${t.sourceNames.join("、")}`, `最新进展：${t.latestAt}`, `${SITE.name}：${t.links.aihot}`, `事件 public_id：${publicId}`, `事件页：${t.links.story}`, "");
+        const publicId = t.links.story?.split("/").pop();
+        lines.push(`第 ${t.rank} 名：${t.title}`, `信源：${t.sourceNames.join("、")}`, `最新进展：${t.latestAt}`, `${SITE.name}：${t.links.aihot}`, ...(publicId ? [`事件 public_id：${publicId}`, `事件页：${t.links.story}`] : []), "");
       }
       return ok(lines.join("\n").trimEnd(), { schemaVersion: 1, count: items.length, items });
     }),

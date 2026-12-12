@@ -242,14 +242,14 @@ export async function loadHot(): Promise<HotResponse> {
   return {
     computedAt: ranking.computedAt,
     ruleVersion: ranking.ruleVersion,
-    windowHours: 48,
+    windowHours: Number(ranking.coverage?.windowHours) || Number(ranking.coverage?.days) * 24 || 48,
     entries: ranking.entries.map((e) => {
       const picture = covers.get(e.storyId);
       const coverUrl = picture ? proxiedImage(picture.url, "full") : null;
       const text = extras.text(e);
       return {
         rank: e.rank,
-        story: { publicId: e.storyPublicId, title: e.title },
+        story: { publicId: e.storyId ? e.storyPublicId : null, title: e.title },
         heat: e.heat,
         trend: e.trend,
         trendPct: e.trendPct,
@@ -285,8 +285,8 @@ export async function v1HotTopics() {
     source: { name: e.representativeSource ?? e.sourceNames[0] ?? SITE.name },
     links: {
       aihot: e.representativeItemId ? itemUrl(e.representativeItemId) : storyUrl(e.storyPublicId),
-      original: e.representativeUrl ?? storyUrl(e.storyPublicId),
-      story: storyUrl(e.storyPublicId),
+      original: e.representativeUrl ?? (e.representativeItemId ? itemUrl(e.representativeItemId) : storyUrl(e.storyPublicId)),
+      story: e.storyId ? storyUrl(e.storyPublicId) : null,
     },
     sourceCount: e.sourceCount,
     signalCount: e.signalCount,

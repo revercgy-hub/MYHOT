@@ -129,7 +129,7 @@ export async function loadHotStrip(): Promise<HotStripEntry[] | null> {
     title: e.title,
     heat: e.heat,
     trend: e.trend,
-    storyPublicId: e.storyPublicId,
+    storyPublicId: e.storyId ? e.storyPublicId : null,
     itemId: e.representativeItemId,
     participants: extras.participants(e),
     participantCount: e.participantCount,

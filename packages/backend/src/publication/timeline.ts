@@ -15,6 +15,7 @@ export interface TimelineQuery extends TimelineFilters {
   cursor?: string | null;
   limit?: number;
   topicTags?: string[] | null;
+  topicOwnerEntityIds?: string[] | null;
   now?: Date;
 }
 
@@ -24,7 +25,7 @@ interface GroupRow {
 }
 
 function filterSql(q: TimelineQuery) {
-  return sql`${channelCondition(q.channel)} ${categoryCondition(q.category)} ${tagCondition(q.tag)} ${topicCondition(q.topicTags)}`;
+  return sql`${channelCondition(q.channel)} ${categoryCondition(q.category)} ${tagCondition(q.tag)} ${topicCondition(q.topicTags, q.topicOwnerEntityIds)}`;
 }
 
 function binding(q: TimelineQuery): string {

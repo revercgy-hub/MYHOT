@@ -9,13 +9,12 @@ import { loadPool, SearchBusyError } from "@aihot/backend/publication/pool";
 import { loadTimeline } from "@aihot/backend/publication/timeline";
 import { loadStoryFollowups } from "@aihot/backend/publication/followups";
 import { loadDevelopments, loadGroupReports } from "@aihot/backend/publication/groups";
-import { loadTopicTags } from "@aihot/backend/publication/topics";
 import { loadHotStrip } from "@aihot/backend/events/hot-read";
 import { loadChangelog, siteMeta } from "@aihot/backend/site/meta";
 import { loadContact, loadMakerAvatar } from "@aihot/backend/site/contact";
 import { loadSiteStats } from "@aihot/backend/site/stats";
 import { itemAvailability } from "@aihot/backend/publication/availability";
-import { listTopicSummaries, loadTopicPage } from "@aihot/backend/publication/topics";
+import { listTopicSummaries, loadTopicFilter, loadTopicPage } from "@aihot/backend/publication/topics";
 import { registerFeedback } from "./feedback.ts";
 
 import { loadHot, loadStoryDetail, resolveStory } from "@aihot/backend/publication/stories";
@@ -62,6 +61,7 @@ export interface FilterParams {
   tag: string | null;
   topic: string | null;
   topicTags: string[] | null;
+  topicOwnerEntityIds: string[] | null;
 }
 
 export async function parseFilters(q: Record<string, string>): Promise<FilterParams> {
@@ -71,12 +71,10 @@ export async function parseFilters(q: Record<string, string>): Promise<FilterPar
   if (category !== null && !isCategoryKey(category)) throw new BadRequest("invalid category");
   const tag = q.tag?.trim() ? q.tag.trim().slice(0, 60) : null;
   const topic = q.topic?.trim() || null;
-  let topicTags: string[] | null = null;
-  if (topic) {
-    topicTags = await loadTopicTags(topic);
-    if (!topicTags) throw new BadRequest("unknown topic");
-  }
-  return { channel, category: category as CategoryKey | null, tag, topic, topicTags };
+  const filter = topic ? await loadTopicFilter(topic) : null;
+  if (topic && !filter) throw new BadRequest("unknown topic");
+  return { channel, category: category as CategoryKey | null, tag, topic,
+    topicTags: filter?.topicTags ?? null, topicOwnerEntityIds: filter?.topicOwnerEntityIds ?? null };
 }
 
 export function registerSite(app: FastifyInstance) {
@@ -180,8 +178,11 @@ export function registerSite(app: FastifyInstance) {
 
   app.get("/api/site/topics/:slug", siteHandler(async (req, reply) => {
     const slug = (req.params as { slug: string }).slug;
-    const page = Number(looseQuery(req).page ?? 1);
-    const data = Number.isInteger(page) ? await loadTopicPage(slug, page) : null;
+    const q = looseQuery(req);
+    const page = Number(q.page ?? 1);
+    const mode = q.mode ?? "selected";
+    if (mode !== "selected" && mode !== "all") throw new BadRequest("invalid topic mode");
+    const data = Number.isSafeInteger(page) ? await loadTopicPage(slug, page, new Date(), mode) : null;
     if (!data) return sendProblem(req, reply, { status: 404, code: "not_found", detail: "topic page not found", cacheControl: "public, max-age=60" });
     return sendJsonWithEtag(req, reply, data, { etagPrefix: "topic", cacheControl: "public, max-age=60, s-maxage=60" });
   }));

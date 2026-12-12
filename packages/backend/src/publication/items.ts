@@ -141,9 +141,13 @@ export function tagCondition(tag: string | null | undefined) {
   return sql`AND p.tags @> ${[tag]}::text[]`;
 }
 
-export function topicCondition(topicTags: string[] | null | undefined) {
-  if (!topicTags || topicTags.length === 0) return sql``;
-  return sql`AND p.tags && ${topicTags}::text[]`;
+export function topicCondition(topicTags: string[] | null | undefined, topicOwnerEntityIds?: string[] | null) {
+  if (!topicTags && !topicOwnerEntityIds?.length) return sql``;
+  const tags = sql`p.tags && ${topicTags ?? []}::text[]`;
+  if (!topicOwnerEntityIds?.length) return sql`AND ${tags}`;
+  return sql`AND (${tags} OR (p.first_party AND p.source_id IN (
+    SELECT id FROM sources WHERE first_party AND owner_entity_id = ANY(${topicOwnerEntityIds}::text[])
+  )))`;
 }
 
 function mediaView(m: Record<string, any>, mode: "card" | "thumb" | "full" = "thumb", responsive = false): MediaView | null {
