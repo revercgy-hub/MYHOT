@@ -36,11 +36,31 @@ const source = catalog.find((row) => row.id === "mof-beijing-supervision-dynamic
 const sourceFor = (id: string) => catalog.find((row) => row.id === id)!;
 const allowed = (url: string, row: Record<string, any>) => row.config.allowUrlPrefixes.some((prefix: string) => url.startsWith(prefix));
 
+// Replay historical approvals against the exact catalog bytes reviewed with that batch.
+const reviewedRoot = path.resolve("tests/fixtures/pending-body-20261029");
+const reviewedBytes = readFileSync(path.join(reviewedRoot, "industry/sources.json"));
+const reviewedSources: Record<string, any>[] = JSON.parse(reviewedBytes.toString("utf8")).sources;
+const reviewedSource = (id: string) => reviewedSources.find((row) => row.id === id)!;
+
+async function loadReviewedOperator() {
+  const previous = process.env.AIHOT_APP_ROOT;
+  process.env.AIHOT_APP_ROOT = reviewedRoot;
+  try {
+    const url = new URL("../scripts/fiscal/nas-pending-body-batch.ts?reviewed-catalog", import.meta.url);
+    return await import(url.href) as typeof import("../scripts/fiscal/nas-pending-body-batch.ts");
+  } finally {
+    if (previous === undefined) delete process.env.AIHOT_APP_ROOT;
+    else process.env.AIHOT_APP_ROOT = previous;
+  }
+}
+const reviewedOperator = await loadReviewedOperator();
+
 test("reviewed saved-body metadata is explicit, limited to two disabled sources, and leaves source rows unchanged", async () => {
+  const { validatePendingTarget, pendingReplaySource } = reviewedOperator;
   for (const id of ["mof-fujian-supervision-dynamics", "mof-xiamen-supervision-dynamics"]) {
-    const original = structuredClone(sourceFor(id)), before = structuredClone(original);
+    const original = structuredClone(reviewedSource(id)), before = structuredClone(original);
     const article = { id: "reviewed_scope", url: `${original.config.allowUrlPrefixes[0]}202610/t20261012_12345.htm`, body_status: "pending", body_text: null, body_html: null };
-    const input = { catalogSource: sourceFor(id), allowed, publicUrl: async () => undefined };
+    const input = { catalogSource: reviewedSource(id), allowed, publicUrl: async () => undefined };
     assert.throws(() => validatePendingTarget(original, article, input), /configured disabled direct-HTML scope/u);
     await validatePendingTarget(original, article, { ...input, reviewedMetadataSourceIds: [id] });
     assert.deepEqual(original, before);
@@ -54,7 +74,8 @@ test("reviewed saved-body metadata is explicit, limited to two disabled sources,
 });
 
 test("only a hash-bound manifest opt-in repairs saved response metadata; legacy replay still holds the same body", async () => {
-  const reviewed = sourceFor("mof-fujian-supervision-dynamics");
+  const { buildPendingManifest } = reviewedOperator;
+  const reviewed = reviewedSource("mof-fujian-supervision-dynamics");
   const title = "财政部福建监管局：开展预算执行核查";
   const url = `${reviewed.config.allowUrlPrefixes[0]}202610/t20261012_12345.htm`;
   const target: PendingTarget = { articleId: "reviewed_body", sourceId: reviewed.id, url, title, publishedAt: "2026-10-12T00:00:00+08:00", revision: 1,
@@ -154,8 +175,9 @@ test("prior actual response evidence is canonical, unique, hash-bound and exclud
 });
 
 test("pending direct-HTML scope admits only the exact reviewed GovCN JSON-list detail contract", async () => {
-  const govcn = sourceFor("govcn-policy-library");
-  assert.equal(sha256(readFileSync("industry/sources.json")), "27af3250bbc472ed20019983093b43336cc1967b9ae3193e6b202da4df27ad3f");
+  const { validatePendingTarget, buildPendingManifest } = reviewedOperator;
+  const govcn = reviewedSource("govcn-policy-library");
+  assert.equal(sha256(reviewedBytes), "27af3250bbc472ed20019983093b43336cc1967b9ae3193e6b202da4df27ad3f");
   const article = { id: "i758oqu7el8o048ktmhec6qeu", url: "https://www.gov.cn/zhengce/zhengceku/202610/content_7084402.htm",
     body_status: "pending", body_text: null, body_html: null };
   const dbSource = { id: govcn.id, kind: govcn.kind, enabled: govcn.enabled, site_fulltext: govcn.site_fulltext,

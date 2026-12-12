@@ -227,7 +227,13 @@ export function validateBodyPolicies(value: unknown): string[] {
     if (policy.divTextBlocks !== undefined && policy.divTextBlocks !== true) errors.push(`${prefix}.divTextBlocks must be true when specified`);
     if (policy.divTextBlocks === true) {
       if (policy.table !== undefined) errors.push(`${prefix}.table and ${prefix}.divTextBlocks cannot be combined`);
-      if (Number.isSafeInteger(policy.minTextChars) && Number(policy.minTextChars) < 1_500) errors.push(`${prefix}.minTextChars must be at least 1500 for divTextBlocks`);
+      // The old 1500 floor was a crude proxy for "this div container really is the article body".
+      // The div-only shape is already pinned by policyDivTextBlocksAreComplete() (>=3 blocks of
+      // >=40 chars, no text nodes, no structured nodes, no navigation links) plus page-identity
+      // binding, so the floor only served to discard genuine short notices: Shaanxi's TRS pages
+      // run 380-1400 chars and were all rejected. 300 keeps a floor against fragment containers
+      // without dropping real articles.
+      if (Number.isSafeInteger(policy.minTextChars) && Number(policy.minTextChars) < 300) errors.push(`${prefix}.minTextChars must be at least 300 for divTextBlocks`);
     }
     if (policy.table !== undefined) {
       if (!policy.table || typeof policy.table !== "object" || Array.isArray(policy.table)) { errors.push(`${prefix}.table must be an object`); return; }
@@ -280,7 +286,10 @@ function policyDivTextBlocksAreComplete(html: string, pageUrl: string): boolean 
   if (contents.some((node) => node.type === "text" && String((node as any).data ?? "").trim()) ||
     blocks.length < 3 || blocks.some((node) => !$(node).is("div"))) return false;
   const divs = $("div");
-  if (divs.length !== blocks.length || $("a").length > 0 || $(BLOCKED_CONTAINERS).length > 0 ||
+  // Only anchors that actually point somewhere are a navigation signal. TRS bodies routinely carry
+  // <a> elements with no href as in-page section bookmarks (e.g. "一、思想育廉" headings); treating
+  // those as navigation rejected otherwise clean article containers.
+  if (divs.length !== blocks.length || $("a[href]").length > 0 || $(BLOCKED_CONTAINERS).length > 0 ||
     $("p,table,ul,ol,pre,blockquote,figure").length > 0) return false;
 
   let effectiveBlocks = 0;

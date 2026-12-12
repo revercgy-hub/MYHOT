@@ -202,7 +202,8 @@ test("Shaanxi div-block policy is explicit, identity-bound, and rejects weak or 
   assert.equal(source.syndicate_fulltext, false);
   assert.deepEqual(unsupportedConfig("web_list", source.config), []);
   assert.deepEqual(source.config.detail.bodyPolicies, [
-    { selector: ".my_doccontent .TRS_Editor", minTextChars: 1500, divTextBlocks: true },
+    { selector: ".my_doccontent > .TRS_Editor:has(p)", minTextChars: 200 },
+    { selector: ".my_doccontent > .TRS_Editor:not(:has(p))", minTextChars: 300, divTextBlocks: true },
   ]);
   assert.equal(source.config.detail.titleRegex, "<title>\\s*([^<]+)</title>");
 
@@ -241,7 +242,9 @@ test("Shaanxi div-block policy is explicit, identity-bound, and rejects weak or 
     { bodyPolicies: policy, publishedAtUtcOffset: "+08:00" }, shaanxiExpected).reason, "non_article_container");
   const navAncestor = page(blocks).replace('<div class="TRS_Editor">', '<nav><div class="TRS_Editor">')
     .replace("</div></div></body>", "</div></nav></div></body>");
-  assert.equal(extractSelectedBody(navAncestor, URL, { bodyPolicies: policy, publishedAtUtcOffset: "+08:00" }, shaanxiExpected).reason, "non_article_container");
+  // The policy selects a direct child of .my_doccontent, so an editor nested under <nav> is not even
+  // matched: the body is refused outright instead of being extracted from a navigation subtree.
+  assert.equal(extractSelectedBody(navAncestor, URL, { bodyPolicies: policy, publishedAtUtcOffset: "+08:00" }, shaanxiExpected).reason, "selector_missing");
   assert.equal(extractSelectedBody(page(blocks), URL, { bodyPolicies: policy, publishedAtUtcOffset: "+08:00" },
     { ...shaanxiExpected, title: "其他文章标题" }).reason, "identity_mismatch");
 
@@ -253,8 +256,8 @@ test("Shaanxi div-block policy is explicit, identity-bound, and rejects weak or 
     { bodyPolicies: policy, publishedAtUtcOffset: "+08:00" }, shaanxiExpected, { pdfAttachmentsPrevalidated: true }).reason, "attachments_unprocessed");
 
   assert(unsupportedConfig("web_list", { detail: { bodyPolicies: [{ ...policy[0], divTextBlocks: false }] } }).some((error) => error.includes("divTextBlocks must be true")));
-  assert(unsupportedConfig("web_list", { detail: { bodyPolicies: [{ ...policy[0], minTextChars: 1499 }] } }).some((error) => error.includes("at least 1500")));
-  assert(unsupportedConfig("web_list", { detail: { bodyPolicies: [{ ...policy[0], table: { requiredHeaderCells: ["标题"], minCompleteDataRows: 1 } }] } }).some((error) => error.includes("cannot be combined")));
+  assert(unsupportedConfig("web_list", { detail: { bodyPolicies: [{ ...policy[1], minTextChars: 299 }] } }).some((error) => error.includes("at least 300")));
+  assert(unsupportedConfig("web_list", { detail: { bodyPolicies: [{ ...policy[1], table: { requiredHeaderCells: ["标题"], minCompleteDataRows: 1 } }] } }).some((error) => error.includes("cannot be combined")));
   assert(unsupportedConfig("web_list", { detail: { bodyPolicies: [{ ...policy[0], unexpected: true }] } }).some((error) => error.includes("unsupported")));
 });
 

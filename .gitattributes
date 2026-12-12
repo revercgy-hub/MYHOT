@@ -1,0 +1,6 @@
+industry/sources.json text eol=lf
+deploy/nas/**/*.sh text eol=lf
+scripts/fiscal/nas-fiscal-mirror.mjs text eol=lf
+scripts/fiscal/nas-pdf-attachment-body.mjs text eol=lf
+scripts/fiscal/fiscal-profile/collect.mjs text eol=lf
+scripts/fiscal/repair-current-revisions.sql text eol=lf

@@ -787,7 +787,10 @@
           "titleRegex": "<title>\\s*([^<]+)</title>",
           "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
           "publishedAtUtcOffset": "+08:00",
-          "bodyPolicies": [{ "selector": ".my_doccontent .TRS_Editor", "minTextChars": 1500, "divTextBlocks": true }]
+          "bodyPolicies": [
+            { "selector": ".my_doccontent > .TRS_Editor:has(p)", "minTextChars": 200 },
+            { "selector": ".my_doccontent > .TRS_Editor:not(:has(p))", "minTextChars": 300, "divTextBlocks": true }
+          ]
         },
         "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
       },
@@ -1198,7 +1201,7 @@
       "kind": "web_list",
       "config": {
         "url": "https://cz.tj.gov.cn/zwgk_53713/tzggx/",
-        "itemSelector": "#commonListUl > ul > li",
+        "itemSelector": "#commonListUl > ul > li, .commonListUl > ul > li",
         "linkSelector": "a[href]",
         "titleSelector": "p",
         "publishedAtSelector": "span",

@@ -314,7 +314,7 @@ test("initialBackfillRequirePublishedAt accepts only boolean values and the indu
       `${JSON.stringify(invalid)} must not be coerced to a boolean`);
   }
   const sources = JSON.parse(readFileSync(new URL("../industry/sources.json", import.meta.url), "utf8")) as { sources: { id: string; enabled: boolean; interval_minutes: number; site_fulltext: boolean; syndicate_fulltext: boolean; config: { _aihot?: { initialBackfillMonths?: number; initialBackfillRequirePublishedAt?: boolean; requireBodyReadyForAutomaticSelection?: boolean } } }[] };
-  assert.equal(sources.sources.length, 48);
+  assert.equal(sources.sources.length, 53);
   assert.deepEqual(sources.sources.filter((source) => source.config._aihot?.requireBodyReadyForAutomaticSelection).map((source) => source.id).sort(), [
     "fujian-finance-notices",
     "govcn-policy-library",

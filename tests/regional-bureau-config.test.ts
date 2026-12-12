@@ -503,7 +503,8 @@ test("regional bureau disabled configs match the saved list DOMs and detail meta
     if (spec.id === "mof-shaanxi-supervision-dynamics") {
       assert.equal(detail.bodySelector, undefined);
       assert.deepEqual(detail.bodyPolicies, [
-        { selector: ".my_doccontent .TRS_Editor", minTextChars: 1500, divTextBlocks: true },
+        { selector: ".my_doccontent > .TRS_Editor:has(p)", minTextChars: 200 },
+        { selector: ".my_doccontent > .TRS_Editor:not(:has(p))", minTextChars: 300, divTextBlocks: true },
       ]);
       assert.equal(detail.titleRegex, "<title>\\s*([^<]+)</title>");
     } else {

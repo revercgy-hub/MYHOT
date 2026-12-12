@@ -496,6 +496,8 @@ after(async () => {
 
 test("web-list first-import pages are checkpointed atomically, resumably and always coverage-unproven", async (t) => {
   try {
+    const today = Date.now();
+    const daysAgo = (days: number) => new Date(today - days * 86_400_000).toISOString();
     const resumedId = `test-web-list-pagination-resume-${T}`;
     await insertSource(resumedId);
     assert.equal(usesWebListPagination({ kind: "web_list", config: config(), cursor: {} }), true);
@@ -503,12 +505,12 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
     const calls: string[] = [];
     const pages = {
       0: [
-        article("2026/10/new-a", `Synthetic first page A ${T}`, "2026-10-05T00:00:00.000Z"),
-        article("2026/07/old", `Synthetic first page outside ${T}`, "2026-07-01T00:00:00.000Z"),
+        article("2026/10/new-a", `Synthetic first page A ${T}`, daysAgo(4)),
+        article("2026/07/old", `Synthetic first page outside ${T}`, daysAgo(120)),
       ],
       1: [
-        article("2026/10/new-a", `Synthetic first page A ${T}`, "2026-10-05T00:00:00.000Z"),
-        article("2026/08/new-b", `Synthetic second page B ${T}`, "2026-08-20T00:00:00.000Z"),
+        article("2026/10/new-a", `Synthetic first page A ${T}`, daysAgo(4)),
+        article("2026/08/new-b", `Synthetic second page B ${T}`, daysAgo(45)),
       ],
     } satisfies Record<number, Candidate[]>;
     const reader = syntheticPages(pages, calls);
@@ -542,8 +544,8 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
 
     const subsetId = `test-web-list-pagination-subset-${T}`;
     await insertSource(subsetId);
-    const subsetA = article(`2026/10/subset-a-${T}`, `Synthetic subset A ${T}`, "2026-10-01T00:00:00.000Z");
-    const subsetB = article(`2026/10/subset-b-${T}`, `Synthetic subset B ${T}`, "2026-10-02T00:00:00.000Z");
+    const subsetA = article(`2026/10/subset-a-${T}`, `Synthetic subset A ${T}`, daysAgo(8));
+    const subsetB = article(`2026/10/subset-b-${T}`, `Synthetic subset B ${T}`, daysAgo(7));
     assert.equal((await collectWebListBackfill(subsetId, {
       force: true, fetchPage: syntheticPages({ 0: [subsetA, subsetB] }),
     })).status, "ok");
@@ -558,7 +560,7 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
 
     const firstPageEmptyId = `test-web-list-pagination-first-page-empty-${T}`;
     await insertSource(firstPageEmptyId);
-    const outsideFirstPage = { ...article(`2026/10/outside-first-${T}`, `Synthetic outside first ${T}`, "2026-10-01T00:00:00.000Z"),
+    const outsideFirstPage = { ...article(`2026/10/outside-first-${T}`, `Synthetic outside first ${T}`, daysAgo(8)),
       url: `https://outside.example/${T}.htm` };
     const firstPageNoIdentity = await collectWebListBackfill(firstPageEmptyId, {
       force: true, fetchPage: syntheticPages({ 0: [outsideFirstPage] }),
@@ -571,7 +573,7 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
 
     const emptyIdentityId = `test-web-list-pagination-no-identity-${T}`;
     await insertSource(emptyIdentityId);
-    const validIdentity = article(`2026/10/valid-${T}`, `Synthetic valid identity ${T}`, "2026-10-01T00:00:00.000Z");
+    const validIdentity = article(`2026/10/valid-${T}`, `Synthetic valid identity ${T}`, daysAgo(8));
     assert.equal((await collectWebListBackfill(emptyIdentityId, {
       force: true, fetchPage: syntheticPages({ 0: [validIdentity] }),
     })).status, "ok");
@@ -583,9 +585,9 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
 
     const overlapId = `test-web-list-pagination-overlap-${T}`;
     await insertSource(overlapId);
-    const overlapA = article(`2026/10/overlap-a-${T}`, `Synthetic overlap A ${T}`, "2026-10-01T00:00:00.000Z");
-    const overlapB = article(`2026/10/overlap-b-${T}`, `Synthetic overlap B ${T}`, "2026-10-02T00:00:00.000Z");
-    const overlapC = article(`2026/10/overlap-c-${T}`, `Synthetic overlap C ${T}`, "2026-10-03T00:00:00.000Z");
+    const overlapA = article(`2026/10/overlap-a-${T}`, `Synthetic overlap A ${T}`, daysAgo(8));
+    const overlapB = article(`2026/10/overlap-b-${T}`, `Synthetic overlap B ${T}`, daysAgo(7));
+    const overlapC = article(`2026/10/overlap-c-${T}`, `Synthetic overlap C ${T}`, daysAgo(6));
     assert.equal((await collectWebListBackfill(overlapId, {
       force: true, fetchPage: syntheticPages({ 0: [overlapA, overlapB] }),
     })).status, "ok");
@@ -597,7 +599,7 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
 
     const pagerId = `test-web-list-pagination-pager-${T}`;
     await insertSource(pagerId);
-    const actualArticle = article(`2026/10/real-pager-check-${T}`, `Synthetic actual article ${T}`, "2026-10-04T00:00:00.000Z");
+    const actualArticle = article(`2026/10/real-pager-check-${T}`, `Synthetic actual article ${T}`, daysAgo(5));
     const currentListing = { ...actualArticle, url: BASE, title: `Synthetic current listing ${T}` };
     const nextListing = { ...actualArticle, url: webListPageUrl(BASE, 1), title: `Synthetic numbered listing ${T}` };
     const distantListing = { ...actualArticle, url: `${BASE}index_101.htm`, title: `Synthetic out-of-range listing ${T}` };
@@ -613,7 +615,7 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
     const failureId = `test-web-list-pagination-fail-${T}`;
     await insertSource(failureId);
     const failureCalls: string[] = [];
-    const failureReader = syntheticPages({ 0: [article("2026/10/first", `Synthetic checkpoint ${T}`, "2026-10-01T00:00:00.000Z")] }, failureCalls);
+    const failureReader = syntheticPages({ 0: [article("2026/10/first", `Synthetic checkpoint ${T}`, daysAgo(8))] }, failureCalls);
     assert.equal((await collectWebListBackfill(failureId, { force: true, fetchPage: failureReader })).status, "ok");
     const failed = await collectWebListBackfill(failureId, {
       force: true,
@@ -641,7 +643,7 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
     const removedId = `test-web-list-pagination-removed-${T}`;
     await insertSource(removedId);
     const removedCalls: string[] = [];
-    const removedReader = syntheticPages({ 0: [article("2026/10/retained", `Synthetic retained candidate ${T}`, "2026-10-01T00:00:00.000Z")] }, removedCalls);
+    const removedReader = syntheticPages({ 0: [article("2026/10/retained", `Synthetic retained candidate ${T}`, daysAgo(8))] }, removedCalls);
     assert.equal((await collectWebListBackfill(removedId, { force: true, fetchPage: removedReader })).status, "ok");
     const [savedConfig] = await sql<{ config: Record<string, any> }[]>`SELECT config FROM sources WHERE id = ${removedId}`;
     const changedConfig = { ...savedConfig!.config };
@@ -666,7 +668,7 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
         const [saved] = await sql<{ config: Record<string, any> }[]>`SELECT config FROM sources WHERE id = ${racingId}`;
         const changed = { ...saved!.config, pagination: { ...saved!.config.pagination, maxDispatches: 3 } };
         await sql`UPDATE sources SET config = ${sql.json(changed)} WHERE id = ${racingId}`;
-        return [article("2026/10/not-committed", `Synthetic raced config ${T}`, "2026-10-01T00:00:00.000Z")];
+        return [article("2026/10/not-committed", `Synthetic raced config ${T}`, daysAgo(8))];
       },
     });
     assert.equal(changedDuringFetch.status, "failed");
@@ -687,7 +689,7 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
       runBudget.beforeDispatch({ url: new URL(listUrl), method: "GET", redirectHop: 0 });
       entered();
       await held;
-      return [article("2026/10/locked", `Synthetic lock candidate ${T}`, "2026-10-01T00:00:00.000Z")];
+      return [article("2026/10/locked", `Synthetic lock candidate ${T}`, daysAgo(8))];
     };
     const ownerRun = collectWebListBackfill(concurrentId, { force: true, fetchPage: holdReader });
     await hasEntered;
@@ -713,8 +715,8 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
       const attempted = await collectWebListBackfill(atomicId, {
         force: true,
         fetchPage: syntheticPages({ 0: [
-          article("2026/10/atomic-a", `Synthetic atomic A ${T}`, "2026-10-01T00:00:00.000Z"),
-          article("2026/10/atomic-b", `Synthetic atomic B ${T}`, "2026-10-02T00:00:00.000Z"),
+          article("2026/10/atomic-a", `Synthetic atomic A ${T}`, daysAgo(8)),
+          article("2026/10/atomic-b", `Synthetic atomic B ${T}`, daysAgo(7)),
         ] }),
       });
       assert.equal(attempted.status, "failed");
@@ -731,8 +733,8 @@ test("web-list first-import pages are checkpointed atomically, resumably and alw
     const replayed = await collectWebListBackfill(atomicId, {
       force: true,
       fetchPage: syntheticPages({ 0: [
-        article("2026/10/atomic-a", `Synthetic atomic A ${T}`, "2026-10-01T00:00:00.000Z"),
-        article("2026/10/atomic-b", `Synthetic atomic B ${T}`, "2026-10-02T00:00:00.000Z"),
+        article("2026/10/atomic-a", `Synthetic atomic A ${T}`, daysAgo(8)),
+        article("2026/10/atomic-b", `Synthetic atomic B ${T}`, daysAgo(7)),
       ] }, replayCalls),
     });
     assert.equal(replayed.status, "ok");

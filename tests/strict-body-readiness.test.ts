@@ -50,7 +50,7 @@ async function create(sourceId: string, suffix: string, bodyStatus: "pending" | 
 test("strict-body opt-in is exact boolean and body readiness requires nonblank confirmed text", async () => {
   const registry = JSON.parse(readFileSync(new URL("../industry/sources.json", import.meta.url), "utf8")) as { sources: Array<{ id: string; config?: Record<string, unknown> }> };
   const sources = registry.sources;
-  assert.equal(sources.length, 48, "the configured-source catalogue size remains explicit");
+  assert.equal(sources.length, 53, "the configured-source catalogue size remains explicit");
   const accounting = sources.find((source) => source.id === "mof-accounting-notices");
   assert.equal((accounting?.config?._aihot as Record<string, unknown> | undefined)?.requireBodyReadyForAutomaticSelection, true,
     "the accounting source is the exact central-source exception");

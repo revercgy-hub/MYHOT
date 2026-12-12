@@ -1,0 +1,1180 @@
+{
+  "$comment": "财政金融官方信源。仅保留已核实真实列表 HTML 与文章结构的首批源，初始全部停用；确认抓取后在本地后台逐源启用。研究和阻塞状态见 docs/fiscal-finance/SOURCE_MATRIX.md。",
+  "sources": [
+    {
+      "id": "mof-budget-work",
+      "name": "财政部预算司·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://yss.mof.gov.cn/gongzuodongtai/",
+        "itemSelector": "ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "publishedAtSelector": "span",
+        "allowUrlPrefixes": ["https://yss.mof.gov.cn/gongzuodongtai/"],
+        "publishedAtUtcOffset": "+08:00",
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof-budget",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "预算"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "fujian-finance-notices",
+      "name": "福建省财政厅·通知公告",
+      "kind": "web_list",
+      "config": {
+        "url": "https://czt.fujian.gov.cn/zwgk/tzgg/",
+        "itemSelector": "div.list_base_date_01[ms-visible=\"$showStatic(1)\"] li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "publishedAtSelector": "span.bf-pass",
+        "allowUrlPrefixes": ["https://czt.fujian.gov.cn/zwgk/tzgg/"],
+        "publishedAtUtcOffset": "+08:00",
+        "detail": {
+          "maxFetches": 10,
+          "bodySelector": ".TRS_Editor",
+          "titleRegex": "<title>\\s*([\\s\\S]*?)\\s+_\\s+通知公告\\s+_\\s+福建省财政厅\\s*</title>"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "fujian-finance",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "福建", "通知公告"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "xiamen-finance-debt",
+      "name": "厦门市财政局·地方政府债务",
+      "kind": "web_list",
+      "config": {
+        "url": "https://cz.xm.gov.cn/zwxx/czsj/dfzxx/",
+        "itemSelector": "div.list_base_date_01 li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "publishedAtSelector": "span",
+        "allowUrlPrefixes": ["https://cz.xm.gov.cn/zwxx/czsj/dfzxx/"],
+        "publishedAtUtcOffset": "+08:00",
+        "detail": {
+          "bodySelector": ".Custom_UnionStyle",
+          "titleRegex": "<div class=\"article_title text_align_center\" id=\"font_title\">([^<]+)</div>",
+          "publishedAtRegex": "<span class=\"article_time\">\\s*时间：([^<]+)</span>",
+          "articleSelector": ".article_component",
+          "attachmentSelector": ".article_attachment",
+          "attachmentMode": "required"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "xiamen-finance",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "厦门", "地方政府债务"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "pboc-xiamen-work",
+      "name": "人民银行厦门市分行·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://xiamen.pbc.gov.cn/xiamen/127699/index.html",
+        "itemSelector": "td:has(> span.newslist_style)",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "publishedAtSelector": "span.hui12",
+        "allowUrlPrefixes": ["https://xiamen.pbc.gov.cn/xiamen/127699/"],
+        "publishedAtUtcOffset": "+08:00",
+        "titleAttribute": "title",
+        "detail": { "maxFetches": 10, "bodySelector": "#zoom", "publishedAtUtcOffset": "+08:00" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "pboc-xiamen",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "厦门", "货币金融"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-policy-release",
+      "name": "财政部·政策发布",
+      "kind": "web_list",
+      "config": {
+        "url": "https://zhs.mof.gov.cn/zhengcefabu/",
+        "itemSelector": "ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://zhs.mof.gov.cn/zhengcefabu/"],
+        "detail": {
+          "maxFetches": 10,
+          "bodySelector": ".my_doccontent > .TRS_Editor",
+          "titleSelector": "h2.title_con",
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "政策发布", "财政金融"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-finance-notices",
+      "name": "财政部金融司·工作通知",
+      "kind": "web_list",
+      "config": {
+        "url": "https://jrs.mof.gov.cn/gongzuotongzhi/",
+        "itemSelector": "ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://jrs.mof.gov.cn/gongzuotongzhi/"],
+        "detail": {
+          "articleSelector": ".box_content",
+          "bodySelector": ".my_doccontent",
+          "attachmentSelector": "div.gu-download:has(> p#down-tit1):has(> ul#down1)",
+          "attachmentMode": "optional"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof-finance",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "财政金融", "政府性融资担保"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-accounting-notices",
+      "name": "财政部会计司·工作通知",
+      "kind": "web_list",
+      "config": {
+        "url": "https://kjs.mof.gov.cn/gongzuotongzhi/",
+        "itemSelector": "ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://kjs.mof.gov.cn/gongzuotongzhi/"],
+        "detail": {
+          "publishedAtUtcOffset": "+08:00",
+          "bodyPolicies": [
+            {
+              "selector": ".my_doccontent > .TRS_Editor:has(table)",
+              "minTextChars": 1,
+              "table": {
+                "requiredHeaderCells": ["序号", "会计师事务所名称", "统一社会信用代码", "注销备案公告日期", "注销备案情形"],
+                "minCompleteDataRows": 1
+              }
+            },
+            {
+              "selector": ".my_doccontent > .TRS_Editor:has(p + p)",
+              "minTextChars": 200
+            }
+          ],
+          "articleSelector": ".my_conboxzw",
+          "attachmentSelector": ".gu-download:has(a[href$=\".pdf\"])",
+          "attachmentMode": "required"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof-accounting",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "财会监督", "会计准则"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "pboc-open-market",
+      "name": "中国人民银行·公开市场业务交易公告",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/index.html",
+        "itemSelector": "tr:has(font.newslist_style)",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span.hui12",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/"],
+        "detail": {
+          "maxFetches": 3,
+          "titleSelector": "h2",
+          "titleAuthoritative": true,
+          "publishedAtRegex": "<span[^>]*id=\"shijian\"[^>]*>\\s*(\\d{4}-\\d{2}-\\d{2})",
+          "publishedAtAuthoritative": true,
+          "bodySelector": "#zoom",
+          "allowShortBody": true
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "pboc",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "货币金融", "公开市场"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-treasury-debt-data",
+      "name": "财政部国库司·地方政府债券统计",
+      "kind": "web_list",
+      "config": {
+        "url": "https://zwgls.mof.gov.cn/tjsj/",
+        "itemSelector": "ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://zwgls.mof.gov.cn/tjsj/"],
+        "detail": {
+          "maxFetches": 10,
+          "bodySelector": ".my_conboxzw > .TRS_Editor",
+          "titleSelector": "h2.title_con",
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "政府债务", "财政数据"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "xiamen-csrc-regulatory-work",
+      "name": "厦门证监局·监管工作",
+      "kind": "json_list",
+      "config": {
+        "url": "https://www.csrc.gov.cn/searchList/ffe0f9a9de42484cb218be2fd18116d0?_isAgg=false&_isJson=true&_pageSize=20&_template=index&_rangeTimeGte=&_channelName=&page=1",
+        "itemsPath": "data.results",
+        "titlePaths": ["title"],
+        "summaryPaths": ["content"],
+        "publishedAtPath": "publishedTimeStr",
+        "publishedAtUtcOffset": "+08:00",
+        "detail": {
+          "maxFetches": 10,
+          "bodySelector": ".detail-news",
+          "titleRegex": "<h2[^>]*>([^<]+)</h2>",
+          "publishedAtUtcOffset": "+08:00"
+        },
+        "urlTemplate": "https:{raw:url}",
+        "allowUrlPrefixes": ["https://www.csrc.gov.cn/xiamen/c101757/"],
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "csrc-xiamen",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "厦门", "资本市场监管"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "govcn-policy-library",
+      "name": "中国政府网·部门政策文件（有界分页试验）",
+      "kind": "json_list",
+      "config": {
+        "url": "https://sousuo.www.gov.cn/search-gov/data?q=&sort=score&sortType=1&searchfield=title&p=1&n=5&type=gwyzcwjk",
+        "itemsPath": "searchVO.catMap.bumenfile.listVO",
+        "titlePaths": ["title"],
+        "summaryPaths": ["summary"],
+        "summaryIsBody": false,
+        "publishedAtPath": "pubtime",
+        "publishedAtUnit": "epoch_ms",
+        "publishedAtUtcOffset": "+08:00",
+        "externalIdPath": "id",
+        "urlTemplate": "{raw:url}",
+        "allowUrlPrefixes": ["https://www.gov.cn/zhengce/zhengceku/"],
+        "pagination": { "mode": "govcn_query_v1", "maxPagesPerRun": 2, "maxDispatches": 7 },
+        "detail": {
+          "maxFetches": 5,
+          "titleRegex": "<title>(.*?)_国务院部门文件_中国政府网</title>",
+          "publishedAtRegex": "name=\"firstpublishedtime\" content=\"(\\d{4}-\\d{2}-\\d{2})-\\d{2}:\\d{2}:\\d{2}\"",
+          "publishedAtUtcOffset": "+08:00",
+          "bodySelector": "#UCAP-CONTENT .trs_editor_view"
+        },
+        "_aihot": {
+          "initialBackfillMonths": 3,
+          "initialBackfillRequirePublishedAt": true,
+          "requireBodyReadyForAutomaticSelection": true
+        }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "govcn",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "政策"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-regional-supervision-dynamics",
+      "name": "财政部·各地监管局动态（官网选登汇总）",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/index.htm",
+        "itemSelector": "ul.xwfb_listbox > li:has(a[title*='监管局'])",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": [
+          "http://bj.mof.gov.cn/", "http://tj.mof.gov.cn/", "http://he.mof.gov.cn/", "http://sn.mof.gov.cn/", "http://nmg.mof.gov.cn/",
+          "http://ln.mof.gov.cn/", "http://dl.mof.gov.cn/", "http://jl.mof.gov.cn/", "http://hlj.mof.gov.cn/", "http://sh.mof.gov.cn/",
+          "http://jsz.mof.gov.cn/", "http://zj.mof.gov.cn/", "http://nb.mof.gov.cn/", "http://ah.mof.gov.cn/", "http://fj.mof.gov.cn/",
+          "http://xm.mof.gov.cn/", "http://jx.mof.gov.cn/", "http://sd.mof.gov.cn/", "http://qd.mof.gov.cn/", "http://ha.mof.gov.cn/",
+          "http://hb.mof.gov.cn/", "http://hn.mof.gov.cn/", "http://gd.mof.gov.cn/", "http://sz.mof.gov.cn/", "http://gx.mof.gov.cn/",
+          "http://hq.mof.gov.cn/", "http://cq.mof.gov.cn/", "http://sc.mof.gov.cn/", "http://gz.mof.gov.cn/", "http://yn.mof.gov.cn/",
+          "http://sx.mof.gov.cn/", "http://gs.mof.gov.cn/", "http://qh.mof.gov.cn/", "http://nx.mof.gov.cn/", "http://xj.mof.gov.cn/"
+        ],
+        "detail": { "maxFetches": 10, "bodySelector": ".my_doccontent > .TRS_Editor", "titleRegex": "<title>\\s*([^<]+)</title>", "publishedAtUtcOffset": "+08:00" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "财政监管", "监管局动态"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-xiamen-supervision-dynamics",
+      "name": "财政部厦门监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://xm.mof.gov.cn/caizhengjiancha/index.htm",
+        "itemSelector": "ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://xm.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "bodySelector": ".my_doccontent", "publishedAtUtcOffset": "+08:00" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "厦门", "财政监管"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-fujian-supervision-dynamics",
+      "name": "财政部福建监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://fj.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://fj.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": {
+          "maxFetches": 10,
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00",
+          "bodySelector": ".my_doccontent"
+        },
+        "pagination": { "mode": "mof_index_v1", "maxPagesPerRun": 2, "maxDispatches": 12, "maxPageIndex": 3, "detailMode": "direct_html_metadata_v1" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "福建", "财政监管", "监管局动态"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-beijing-supervision-dynamics",
+      "name": "财政部北京监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://bj.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://bj.mof.gov.cn/caizhengjiancha/"],
+        "detail": {
+          "maxFetches": 10,
+          "titleSelector": "h2.title_con",
+          "titleAuthoritative": true,
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00",
+          "publishedAtAuthoritative": true,
+          "bodySelector": ".my_doccontent"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "北京", "财政监管", "监管局动态"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-shanghai-supervision-dynamics",
+      "name": "财政部上海监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://sh.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://sh.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": {
+          "maxFetches": 10,
+          "titleSelector": "h2.title_con",
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00",
+          "bodySelector": ".my_doccontent"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "上海", "财政监管", "监管局动态"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-henan-supervision-dynamics",
+      "name": "财政部河南监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://ha.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://ha.mof.gov.cn/caizhengjiancha/"],
+        "detail": {
+          "maxFetches": 10,
+          "titleSelector": "h2.title_con",
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00",
+          "bodySelector": ".my_doccontent"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "河南", "财政监管", "监管局动态"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-hubei-supervision-dynamics",
+      "name": "财政部湖北监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://hb.mof.gov.cn/gzdt2019/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://hb.mof.gov.cn/gzdt2019/caizhengjiancha/"],
+        "detail": {
+          "maxFetches": 10,
+          "titleSelector": "h2.title_con",
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00",
+          "bodySelector": ".my_doccontent"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "湖北", "财政监管", "监管局动态"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-hunan-supervision-dynamics",
+      "name": "财政部湖南监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://hn.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://hn.mof.gov.cn/caizhengjiancha/"],
+        "detail": {
+          "maxFetches": 10,
+          "titleSelector": "h2.title_con",
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00",
+          "bodySelector": ".my_doccontent"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "湖南", "财政监管", "监管局动态"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-guangdong-supervision-dynamics",
+      "name": "财政部广东监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://gd.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://gd.mof.gov.cn/caizhengjiancha/"],
+        "detail": {
+          "maxFetches": 10,
+          "titleSelector": "h2.title_con",
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00",
+          "bodySelector": ".my_doccontent"
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1",
+      "first_party": true,
+      "owner_entity_id": "mof",
+      "participation_mode": "editorial",
+      "interval_minutes": 1440,
+      "tags": ["官方", "广东", "财政监管", "监管局动态"],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": false
+    },
+    {
+      "id": "mof-guangxi-supervision-dynamics",
+      "name": "财政部广西监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://gx.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://gx.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "pagination": { "mode": "mof_index_v1", "maxPagesPerRun": 2, "maxDispatches": 12, "maxPageIndex": 14, "detailMode": "direct_html_metadata_v1" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "广西", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-hainan-supervision-dynamics",
+      "name": "财政部海南监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://hq.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://hq.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "pagination": { "mode": "mof_index_v1", "maxPagesPerRun": 2, "maxDispatches": 12, "maxPageIndex": 14, "detailMode": "direct_html_metadata_v1" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "海南", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-chongqing-supervision-dynamics",
+      "name": "财政部重庆监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://cq.mof.gov.cn/gzdt2019/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://cq.mof.gov.cn/gzdt2019/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "pagination": { "mode": "mof_index_v1", "maxPagesPerRun": 2, "maxDispatches": 12, "maxPageIndex": 44, "detailMode": "direct_html_metadata_v1" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "重庆", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-sichuan-supervision-dynamics",
+      "name": "财政部四川监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://sc.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://sc.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "pagination": { "mode": "mof_index_v1", "maxPagesPerRun": 2, "maxDispatches": 12, "maxPageIndex": 10, "detailMode": "direct_html_metadata_v1" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "四川", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-ningxia-supervision-dynamics",
+      "name": "财政部宁夏监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://nx.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://nx.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "宁夏", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-qinghai-supervision-dynamics",
+      "name": "财政部青海监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://qh.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://qh.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "青海", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-shaanxi-supervision-dynamics",
+      "name": "财政部陕西监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://sx.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://sx.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": {
+          "maxFetches": 10,
+          "titleSelector": "h2.title_con",
+          "titleRegex": "<title>\\s*([^<]+)</title>",
+          "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)",
+          "publishedAtUtcOffset": "+08:00",
+          "bodyPolicies": [{ "selector": ".my_doccontent .TRS_Editor", "minTextChars": 1500, "divTextBlocks": true }]
+        },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "陕西", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-guizhou-supervision-dynamics",
+      "name": "财政部贵州监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://gz.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://gz.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "贵州", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-gansu-supervision-dynamics",
+      "name": "财政部甘肃监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://gs.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://gs.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "甘肃", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-qingdao-supervision-dynamics",
+      "name": "财政部青岛监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://qd.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://qd.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "青岛", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-dalian-supervision-dynamics",
+      "name": "财政部大连监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://dl.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://dl.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "大连", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-ningbo-supervision-dynamics",
+      "name": "财政部宁波监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://nb.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://nb.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "宁波", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-shenzhen-supervision-dynamics",
+      "name": "财政部深圳监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://sz.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://sz.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "titleAuthoritative": true, "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "深圳", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-tianjin-supervision-dynamics",
+      "name": "财政部天津监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://tj.mof.gov.cn/gzdt2/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://tj.mof.gov.cn/gzdt2/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "天津", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-hebei-supervision-dynamics",
+      "name": "财政部河北监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://he.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://he.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "河北", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-shanxi-supervision-dynamics",
+      "name": "财政部山西监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://sn.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://sn.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "山西", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-inner-mongolia-supervision-dynamics",
+      "name": "财政部内蒙古监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://nmg.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://nmg.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "内蒙古", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-jilin-supervision-dynamics",
+      "name": "财政部吉林监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://jl.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://jl.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "吉林", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-heilongjiang-supervision-dynamics",
+      "name": "财政部黑龙江监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://hlj.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://hlj.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "黑龙江", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-shandong-supervision-dynamics",
+      "name": "财政部山东监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://sd.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://sd.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "山东", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-jiangsu-supervision-dynamics",
+      "name": "财政部江苏监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://jsz.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://jsz.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "江苏", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-anhui-supervision-dynamics",
+      "name": "财政部安徽监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://ah.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://ah.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "安徽", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-jiangxi-supervision-dynamics",
+      "name": "财政部江西监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://jx.mof.gov.cn/gzdt/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://jx.mof.gov.cn/gzdt/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "江西", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-xinjiang-supervision-dynamics",
+      "name": "财政部新疆监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://xj.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://xj.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "新疆", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-zhejiang-supervision-dynamics",
+      "name": "财政部浙江监管局·监管工作",
+      "kind": "web_list",
+      "config": {
+        "url": "https://zj.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://zj.mof.gov.cn/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "pagination": { "mode": "mof_index_v1", "maxPagesPerRun": 2, "maxDispatches": 12, "maxPageIndex": 15, "detailMode": "direct_html_metadata_v1" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "浙江", "财政监管", "监管工作"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-liaoning-supervision-dynamics",
+      "name": "财政部辽宁监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://ln.mof.gov.cn/gzdt2/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://ln.mof.gov.cn/gzdt2/caizhengjiancha/"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "辽宁", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "mof-yunnan-supervision-dynamics",
+      "name": "财政部云南监管局·工作动态",
+      "kind": "web_list",
+      "config": {
+        "url": "https://yn.mof.gov.cn/caizhengjiancha/",
+        "itemSelector": "div.mainboxerji > div.zzright > div.listBox > ul.liBox > li",
+        "linkSelector": "a[href]",
+        "titleSelector": "a",
+        "titleAttribute": "title",
+        "publishedAtSelector": "span",
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://yn.mof.gov.cn/caizhengjiancha/"],
+        "denyUrlPrefixes": ["https://yn.mof.gov.cn/caizhengjiancha/202609/t20260918_3997724.htm"],
+        "detail": { "maxFetches": 10, "titleSelector": "h2.title_con", "publishedAtRegex": "<meta\\s+name=\"PubDate\"\\s+content=\"([^\"]+)", "publishedAtUtcOffset": "+08:00", "bodySelector": ".my_doccontent", "pdfDirect": true, "pdfDirectUrlSuffix": ".pdf", "pdfMaxBytes": 20971520, "pdfIdentity": { "kind": "normalized_title" } },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "mof", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "云南", "财政监管", "监管局动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    },
+    {
+      "id": "nfra-regulatory-dynamics",
+      "name": "金融监管总局·监管动态（待准入）",
+      "kind": "json_list",
+      "config": {
+        "url": "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectItemAndDocByItemPId?itemId=914&pageSize=6",
+        "categorySelection": { "arrayPath": "data", "categoryIdPath": "itemId", "categoryId": 915, "itemsPath": "docInfoVOList" },
+        "summaryIsBody": false,
+        "publishedAtUtcOffset": "+08:00",
+        "allowUrlPrefixes": ["https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?"],
+        "detail": { "mode": "nfra_json_v1", "maxFetches": 6, "publishedAtUtcOffset": "+08:00", "bodySelector": ".Section0" },
+        "_aihot": { "initialBackfillMonths": 3, "initialBackfillRequirePublishedAt": true, "requireBodyReadyForAutomaticSelection": true }
+      },
+      "tier": "T1", "first_party": true, "owner_entity_id": "nfra", "participation_mode": "editorial", "interval_minutes": 1440,
+      "tags": ["官方", "金融监管", "监管动态"], "site_fulltext": false, "syndicate_fulltext": false, "enabled": false
+    }
+  ]
+}

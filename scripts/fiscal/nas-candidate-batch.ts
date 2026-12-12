@@ -57,8 +57,8 @@ const DAILY_LATEST_ADDITIONAL_SOURCE_IDS = Object.freeze([
 ]);
 export const DAILY_LATEST_PRESET = Object.freeze({
   name: "daily-latest",
-  catalogSha256: "d49cf603b2cf95d3bf810de4a0e7375426c2c43243d38709c2b9502971f01f33",
-  appCatalogSha256: "27af3250bbc472ed20019983093b43336cc1967b9ae3193e6b202da4df27ad3f",
+  catalogSha256: "4e212292b7badbd455aa3f62bbe8137f9db3324d1ab6263e54c49b5ac4ed5c81",
+  appCatalogSha256: "4e212292b7badbd455aa3f62bbe8137f9db3324d1ab6263e54c49b5ac4ed5c81",
   recentDays: 7,
   maxNewPerSource: 10,
   maxDetailsTotal: 30,

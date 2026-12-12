@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { prepareDetailMetadataCandidate } from "../scripts/fiscal/source-detail-metadata-candidate.mjs";
 import { fetchDetail } from "../packages/backend/src/sources/web-list.ts";
-const catalog = JSON.parse(readFileSync("industry/sources.json")).sources;
+const catalog = JSON.parse(readFileSync(new URL("./fixtures/pending-body-20261029/industry/sources.json", import.meta.url))).sources;
 test("metadata candidates add only visible title and missing date extraction without changing body or admission", () => {
   for (const id of ["mof-fujian-supervision-dynamics", "mof-xiamen-supervision-dynamics"]) {
     const source = catalog.find(x => x.id === id), original = structuredClone(source);
