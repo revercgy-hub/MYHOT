@@ -1,5 +1,23 @@
 # 项目状态
 
+## 2026-12-12 18:13 北京时间 · NAS 更新与 WorkBuddy 交接
+
+```text
+CURRENT_BRANCH=feat/fiscal-finance-hot
+CURRENT_SHA=e74bbefd8f547fc76cb28977f397a2c5deed6660
+BASE_SHA=589f79eff09470b31ba8a7f1d9eb62d36ff2be6c
+WORKSPACE=D:\AI-work\MYHOT\AIHOT
+STAGE=NAS Staging 公开试运行，日期筛选和监管局画像已上线
+GATE=Gate 2 有界试点通过，Gate 3 CHANGES_REQUIRED，Gate 4/5 待验
+REVIEW=SHA 为部署增量所用仓库版本。旧镜像分别叠加 API、Web 变更，未重置数据库。
+BLOCKERS=WorkBuddy 面板配置未核验，更新后的自然定时运行结果待观察，精选独立复验尚未完成
+COMPLETED=备份、API/Web 部署、采集及夜间镜像绑定、内外网 smoke、任务书候选 SQL 只读验证
+IN_PROGRESS=现有 NAS cron 和 WorkBuddy 独立运行，未修改 WorkBuddy 自动化
+NEXT=核对两条 WorkBuddy 提示及首轮晨检、判定运行证据，追踪正文待补与窗口外积压
+```
+
+见[部署交接](HANDOFFS/NAS_FRAMEWORK_2026-12-12.md)及[WorkBuddy 任务书](WORKBUDDY_TASKS.md)。
+
 ## 2026-12-12 监管局画像
 
 ```text
