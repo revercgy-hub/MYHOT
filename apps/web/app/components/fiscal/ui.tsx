@@ -82,8 +82,8 @@ export function RangePicker({ nav }: { nav: FiscalNav }) {
   };
   return (
     <div className="flex flex-wrap items-end gap-2">
-      <label className="inline-flex flex-col gap-1">
-        <span className="text-[11px] text-ink-4">统计时间范围</span>
+      <label className="inline-flex items-center gap-2">
+        <span className="text-[12px] text-ink-3">统计时段</span>
         <Select value={range === "custom" ? "custom" : range} onChange={(e) => onRange(e.target.value)} className="min-w-[120px]">
           {RANGE_OPTIONS.map((o) => (
             <option key={o.key} value={o.key}>{o.label}</option>
@@ -110,16 +110,13 @@ export function RangePicker({ nav }: { nav: FiscalNav }) {
 /** 页首数据覆盖说明：起止日期 + 未覆盖完整窗口的明确提示。 */
 export function CoverageBanner({ coverage }: { coverage: Coverage | null }) {
   const info = (() => {
-    if (!coverage) return { label: "数据覆盖范围未知（接口未返回 coverage）", warning: null as string | null, updated: null as string | null };
+    if (!coverage) return { label: "暂无覆盖信息", warning: null as string | null, updated: null as string | null };
     const from = coverage.from ?? null;
     const to = coverage.to ?? null;
     const expected = coverage.expectedFrom ?? null;
     const label = from || to ? `数据覆盖 ${fmtDate(from)} 至 ${fmtDate(to)}` : "暂无数据覆盖";
     const complete = typeof coverage.complete === "boolean" ? coverage.complete : !expected || (!!from && from <= expected);
-    let warning: string | null = complete ? null : expected
-      ? `数据尚未覆盖完整历史窗口（应自 ${fmtDate(expected)} 起）。当前统计仅反映已采集区间，早期数据缺失，请谨慎解读趋势与总量。`
-      : "数据尚未覆盖完整历史窗口，当前统计仅反映已采集区间，请谨慎解读趋势与总量。";
-    if (coverage.note) warning = `${warning ? `${warning} ` : ""}${coverage.note}`;
+    const warning = complete ? null : "数据覆盖不完整，部分业务动态可能尚未计入。";
     return { label, warning, updated: coverage.updatedAt ?? null };
   })();
   return (
@@ -130,6 +127,7 @@ export function CoverageBanner({ coverage }: { coverage: Coverage | null }) {
           <span className="num">{info.label}</span>
         </span>
         {info.updated && <span className="text-ink-4">更新于 <span className="num">{fmtDateTime(info.updated)}</span></span>}
+        {coverage?.note && <Disclosure title="统计口径">{coverage.note}</Disclosure>}
       </div>
       {info.warning && (
         <p className="flex items-start gap-1.5 rounded-control bg-amber-soft px-3 py-2 text-[12px] leading-relaxed text-amber-ink">

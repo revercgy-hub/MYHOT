@@ -11,7 +11,7 @@ import { CoverageBanner, ErrorBlock, RangePicker } from "../components/fiscal/ui
 import { OverviewView, BureauView, TopicsView, CasesView, CollectionView } from "../components/fiscal/Views";
 import { ArticlesView } from "../components/fiscal/ArticleTable";
 import {
-  VIEWS, VIEW_LABEL, DEFAULT_VIEW, DEFAULT_RANGE,
+  VIEWS, DEFAULT_VIEW, DEFAULT_RANGE,
   type ViewKey, type Coverage, type AuthInfo, type ApiErrorInfo, type FiscalNav, type ViewCtx,
   type OverviewData, type BureauData, type TopicsData, type CasesData, type ArticlesData, type CollectionData,
 } from "../components/fiscal/types";
@@ -52,9 +52,9 @@ async function readAuth(request: Request): Promise<AuthInfo> {
 export async function loader({ request }: { request: Request }) {
   const url = new URL(request.url);
   const view = parseView(url.searchParams.get("view"));
-  // 透传除 view 外的全部查询参数（range/from/to/bureau/topic/q/category/region/date/sort）给接口。
+  // 地区速览和矩阵排序是前端状态，不属于接口查询条件。
   const q = new URLSearchParams(url.search);
-  q.delete("view");
+  for (const key of ["view", "heatCategory", "heatSort", "previewBureau"]) q.delete(key);
   if (!q.has("range")) q.set("range", DEFAULT_RANGE);
   const qs = q.toString();
   const path = `${API_PATH[view]}${qs ? `?${qs}` : ""}`;
@@ -109,6 +109,9 @@ export default function FiscalPage() {
         else sp.set(k, v);
       }
       if (!sp.has("view")) sp.set("view", view);
+      if (sp.get("view") !== "overview") {
+        for (const key of ["heat", "heatCategory", "heatSort", "previewBureau"]) sp.delete(key);
+      }
       return `/fiscal?${sp.toString()}`;
     };
     // 切换视图时清掉视图内临时筛选，保留全局时间范围 range/from/to，使链接可分享。
@@ -144,10 +147,9 @@ export default function FiscalPage() {
           <div>
             <h1 className="text-[24px] font-semibold leading-[1.3] text-ink lg:text-[26px]">财政监管业务画像</h1>
             <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink-3">
-              全国 35 家财政部监管局的业务动态、专题追踪与特色案例监测。所有统计数字均来自实时接口，接口报错或为空时如实展示空态。
+              查看全国 35 家监管局的公开动态与业务分布。发文量不代表实际工作量或履职质量。
             </p>
           </div>
-          <span className="rounded-full bg-bg-sunk px-3 py-1 text-[12px] text-ink-3 ring-1 ring-inset ring-line-soft">{VIEW_LABEL[view]}</span>
         </div>
         <div className="mt-4"><CoverageBanner coverage={coverage ?? null} /></div>
       </header>
@@ -166,7 +168,7 @@ export default function FiscalPage() {
 
       {error && <div className="mb-4"><ErrorBlock status={error.status} message={error.message} /></div>}
 
-      <div className={`transition-opacity duration-200 ${busy ? "opacity-50" : ""}`}>{body}</div>
+      {!error && <div aria-busy={busy} className={`transition-opacity duration-200 ${busy ? "opacity-50" : ""}`}>{body}</div>}
     </div>
   );
 }

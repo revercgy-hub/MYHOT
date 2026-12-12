@@ -44,6 +44,7 @@ export function HeatMatrix({ heat, nav }: { heat: HeatData | undefined; nav: Fis
   }
 
   const national = nav.params.heat === "all";
+  const sortCategory = national && nav.params.heatSort === "desc" ? category.key : null;
   const changeView = (values: Record<string, string | null>) => {
     void navigate(nav.href(values), { replace: true, preventScrollReset: true, defaultShouldRevalidate: false });
   };
@@ -55,9 +56,14 @@ export function HeatMatrix({ heat, nav }: { heat: HeatData | undefined; nav: Fis
   const getCell = (bureau: string, key: string) => cellMap.get(`${bureau}|${key}`);
   const cityRows = PLAN_CITIES.flatMap((city) => bureaus.filter((bureau) => bureau.code === city.code));
   const rows = national ? bureaus : cityRows;
-  const listMax = Math.max(1, ...rows.map((bureau) => articleCount(getCell(bureau.code, category.key)) ?? 0));
+  const orderedRows = sortCategory
+    ? rows.map((bureau, index) => ({ bureau, index, count: articleCount(getCell(bureau.code, sortCategory)) }))
+      .sort((a, b) => (b.count ?? -1) - (a.count ?? -1) || a.index - b.index)
+      .map(({ bureau }) => bureau)
+    : rows;
+  const listMax = Math.max(1, ...orderedRows.map((bureau) => articleCount(getCell(bureau.code, category.key)) ?? 0));
   const needle = query.trim().toLowerCase();
-  const visibleRows = national ? rows.filter((b) => [b.name, b.short, b.code].some((name) => name?.toLowerCase().includes(needle))) : rows;
+  const visibleRows = national ? orderedRows.filter((b) => [b.name, b.short, b.code].some((name) => name?.toLowerCase().includes(needle))) : orderedRows;
 
   return (
     <Section id="bureau-comparison" title="各局业务对照" actions={
@@ -72,12 +78,17 @@ export function HeatMatrix({ heat, nav }: { heat: HeatData | undefined; nav: Fis
       <div className={national ? "lg:hidden" : ""}>
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <Select aria-label="业务类别" className="max-w-full" value={category.key}
-            onChange={(event) => changeView({ heatCategory: event.target.value })}>
+            onChange={(event) => changeView({ heatCategory: event.target.value, heatSort: national ? "desc" : null })}>
             {categories.map((item) => <option key={item.key} value={item.key}>{item.name}</option>)}
           </Select>
           {national && <input type="search" aria-label="查找监管局" placeholder="查找监管局" value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="h-8 w-36 max-w-full rounded-full border border-line-strong bg-surface px-3 text-xs text-ink" />}
+          {national && <button type="button" className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-ink hover:bg-bg-sunk focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            aria-pressed={sortCategory === category.key}
+            onClick={() => changeView({ heatSort: sortCategory ? null : "desc" })}>
+            {sortCategory === category.key ? "恢复原顺序" : "按本类篇数排序"}
+          </button>}
         </div>
         <ul className="divide-y divide-line-soft">
           {visibleRows.map((bureau) => {
@@ -109,19 +120,25 @@ export function HeatMatrix({ heat, nav }: { heat: HeatData | undefined; nav: Fis
             <caption className="sr-only">各监管局分业务类别的已分类公开动态篇数</caption>
             <thead className="sticky top-0 z-10 bg-surface"><tr>
               <th scope="col" className="sticky left-0 z-10 bg-surface px-2 py-2 text-left">监管局</th>
-              {categories.map((item) => <th key={item.key} scope="col" className="px-1 py-2 font-medium text-ink-3">{item.name}</th>)}
+              {categories.map((item) => <th key={item.key} scope="col" aria-sort={sortCategory === item.key ? "descending" : undefined} className="px-1 py-1 font-medium text-ink-3">
+                <button type="button" className={`rounded-control px-1.5 py-1.5 text-left leading-tight hover:bg-bg-sunk focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${sortCategory === item.key ? "bg-bg-sunk text-accent" : ""}`}
+                  aria-label={`按${item.name}篇数${sortCategory === item.key ? "恢复默认顺序" : "降序排列监管局"}`}
+                  aria-pressed={sortCategory === item.key}
+                  onClick={() => changeView({ heatCategory: item.key, heatSort: sortCategory === item.key ? null : "desc" })}>{item.name}{sortCategory === item.key && " ↓"}</button>
+              </th>)}
             </tr></thead>
-            <tbody>{bureaus.map((bureau) => {
-              const failed = categories.map((item) => getCell(bureau.code, item.key)).find((cell) => cell?.state === "failed");
+            <tbody>{orderedRows.map((bureau) => {
               return <tr key={bureau.code}>
-                <th scope="row" className="sticky left-0 w-28 bg-surface px-2 text-left font-medium">{bureau.short || bureau.name}<FailureNote cell={failed} /></th>
+                <th scope="row" className="sticky left-0 w-28 bg-surface px-2 text-left font-medium">{bureau.short || bureau.name}</th>
                 {categories.map((item) => {
-                  const count = articleCount(getCell(bureau.code, item.key));
-                  return <td key={item.key} className="num rounded-[4px] text-ink-3" style={{ background: heatColor(count) }}>
+                  const cell = getCell(bureau.code, item.key);
+                  const count = articleCount(cell);
+                  return <td key={item.key} className={`num rounded-[4px] text-ink-3 ${sortCategory === item.key ? "ring-1 ring-inset ring-accent/40" : ""}`} style={{ background: heatColor(count) }}>
                     {count !== null && count > 0 ?
                       <Link className="block rounded-[4px] py-1.5 font-medium text-ink hover:underline" to={articleLink(bureau.code, item.key)}
                         aria-label={`${bureau.name}，${item.name}，${count} 篇，查看文章`}>{fmtNum(count)}</Link> :
-                      <span>{count === null ? "—" : "0"}</span>}
+                      <span className={cell?.state === "failed" ? "text-amber-ink" : ""}>{cell?.state === "failed" && count === null ? "异常" : count === null ? "—" : "0"}</span>}
+                    {cell?.state === "failed" && <FailureNote cell={cell} />}
                   </td>;
                 })}
               </tr>;
@@ -132,6 +149,7 @@ export function HeatMatrix({ heat, nav }: { heat: HeatData | undefined; nav: Fis
           <span>篇数</span>
           {[[1, "1–2"], [3, "3–5"], [6, "6–10"], [11, "11 及以上"]].map(([value, label]) =>
             <span className="inline-flex items-center gap-1" key={value}><i className="size-3 rounded-sm" style={{ background: heatColor(Number(value)) }} />{label}</span>)}
+          <span>点选类别列标题按篇数排序；再次点选恢复原顺序。</span>
         </div>
       </div>}
       <div className="mt-3 border-t border-line-soft pt-2">

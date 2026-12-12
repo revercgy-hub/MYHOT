@@ -8,6 +8,7 @@ import { Button, Select } from "../ui/Controls";
 import { IconBookmark } from "../icons";
 import { LineChart, MiniTrend, Donut, ShareBars, StackedShareBar, RadarChart, BubbleMatrix, ChartEmpty, type LineSeries, type DonutSegment, type RadarSeries, type BubbleRow } from "./Charts";
 import { HeatMatrix } from "./HeatMatrix";
+import { BureauExplorer } from "./BureauExplorer";
 import { CaseCard, CaseBriefLine } from "./CaseCard";
 import { Section, KpiCard, StatPill, FilterSelect, EmptyBlock, InlineNotice, Tag, DeltaBadge, ExportButtons, ExternalLink, Disclosure } from "./ui";
 import {
@@ -16,7 +17,7 @@ import {
   type ExportColumn, type ExportRow,
 } from "./util";
 import {
-  categoryColor, categoryColorOf, PRESET_TOPICS, PLAN_CITIES, DEFAULT_BUREAU, BENCHMARK_DISCLAIMER, INSIGHT_LABELS,
+  categoryColor, PRESET_TOPICS, PLAN_CITIES, DEFAULT_BUREAU, BENCHMARK_DISCLAIMER, INSIGHT_LABELS,
   RADAR_AXES, HOTSPOT_RULE,
   MANAGE_GLOBAL, RECOLLECT_ENDPOINT, SAVE_TOPIC_ENDPOINT,
   type OverviewData, type BureauData, type TopicsData, type CasesData, type CollectionData,
@@ -309,7 +310,6 @@ export function OverviewView({ data, ctx }: { data: OverviewData; ctx: ViewCtx }
       || hotspots.some((h) => (finite(h.prevBureauCount) ?? finite(h.prev30) ?? 0) > 0));
 
 
-  const coverage = data.coverage;
   const wind = data.windVanes;
   const featured = arr<CaseBrief>(data.featuredCases);
   const bureauCards = arr<BureauCard>(data.bureauCards);
@@ -321,32 +321,21 @@ export function OverviewView({ data, ctx }: { data: OverviewData; ctx: ViewCtx }
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <KpiCard
-          label={`机构覆盖 / ${fmtNum(kpi?.totalBureaus ?? 35)}`}
-          value={kpi?.collectedBureaus ?? "—"}
-          sub={`其中 ${fmtNum(kpi?.profiledBureaus)} 局已有有效业务动态`}
-          tone="accent"
-        />
-        <KpiCard label="有效业务动态" value={kpi?.validArticles ?? "—"} sub="所选时间范围内，已分类" tone="ok" />
-        <KpiCard label="近 7 天发布" value={kpi?.recent7d ?? "—"} sub="按官网发布日期，非入库时间" tone="amber" />
-        <Link to={ctx.nav.viewHref("collection")} className="block text-left">
-          <KpiCard
-            label="数据质量"
-            value={`${fmtNum(coverage?.bureausCovered ?? 0)}/${fmtNum(coverage?.bureausTotal ?? 35)}`}
-            sub={str(coverage?.complete, "") ? "逐站覆盖完整 · 查看明细" : "覆盖或分类仍不完整 · 查看明细"}
-            tone={coverage?.complete ? "ok" : "amber"}
-          />
-        </Link>
-      </div>
+      <dl className="card grid grid-cols-2 gap-y-3 py-4 sm:grid-cols-4">
+        {[
+          ["已采集机构", `${fmtNum(kpi?.collectedBureaus)} / ${fmtNum(kpi?.totalBureaus)}`, "家"],
+          ["所选期内业务动态", fmtNum(kpi?.validArticles), "篇"],
+          ["其中近 7 天发布", fmtNum(kpi?.recent7d), "篇"],
+          ["涉及专题", fmtNum(kpi?.activeTopics), "个"],
+        ].map(([label, value, unit]) => (
+          <div key={label} className="px-4 even:border-l sm:border-l sm:first:border-0 sm:px-5 border-line-soft">
+            <dt className="text-[12px] text-ink-3">{label}</dt>
+            <dd className="num mt-1 text-[23px] font-semibold leading-tight text-ink">{value} <span className="text-[12px] font-normal text-ink-3">{unit}</span></dd>
+          </div>
+        ))}
+      </dl>
 
-      {!coverage?.complete && (
-        <p className="rounded-control bg-bg-sunk px-3 py-2.5 text-[11.5px] leading-relaxed text-ink-3 ring-1 ring-inset ring-line-soft">
-          <span className="font-semibold text-ink-2">覆盖说明：</span>
-          {str(coverage?.note, "") || "接口未返回覆盖说明。"}
-          {pendingBureaus.length > 0 && ` ${pendingBureaus.join("、")} 的文章仍在分类队列，尚未计入业务统计，不代表该局未开展业务。`}
-        </p>
-      )}
+      <BureauExplorer data={data} nav={ctx.nav} />
 
       <Section
         title="近期监管风向"
@@ -505,12 +494,16 @@ function BureauProfileCard({ profile, selected }: { profile: BureauProfile | und
     .filter((c) => c.n > 0)
     .sort((a, b) => b.n - a.n);
   const total = cats.reduce((a, c) => a + c.n, 0);
+  const peer = profile?.peer && str(profile.peer.code, "") !== str(profile.code, "") ? profile.peer : null;
+  const peerCats = arr<NamedCount>(peer?.categories);
+  const peerByKey = new Map(peerCats.map((c) => [str(c.key, ""), finite(c.count)]));
+  const peerName = str(peer?.name, "") || str(peer?.code, "");
+  const focusCats = cats.slice(0, 3);
   const topics = arr<NamedCount>(profile?.topTopics).slice(0, 8).map((t) => str(t.name, "") || str(t.key, "")).filter(Boolean);
   const works = arr<{ title?: string; date?: string; url?: string | null }>(profile?.recentWork).slice(0, 5);
   const cases = arr<CaseBrief>(profile?.selectedCases).slice(0, 3);
   const fullName = str(profile?.name, "") || selected;
   const shortName = fullName.replace(/^财政部/, "").replace(/监管局$/, "") || fullName;
-  const initial = Array.from(shortName)[0] ?? "监";
   const isPlan = PLAN_CITIES.some((c) => c.code === selected);
 
   if (cats.length === 0) {
@@ -521,83 +514,55 @@ function BureauProfileCard({ profile, selected }: { profile: BureauProfile | und
     );
   }
 
-  const big = cats.filter((c) => c.n / total >= 0.08);
-  const small = cats.filter((c) => c.n / total < 0.08);
-  const legend = cats.slice(0, 5);
-  const restCount = cats.length - legend.length;
-  const restSum = cats.slice(5).reduce((a, c) => a + c.n, 0);
-  const segs: DonutSegment[] = [
-    ...legend.map((c) => ({ label: c.name, value: c.n, color: categoryColorOf(c.key) })),
-    ...(restCount > 0 ? [{ label: "其他业务", value: restSum, color: "var(--line-strong)" }] : []),
-  ];
-  const pct = (v: number) => `${Math.round((v / total) * 100)}%`;
+  const pct = (v: number) => `${((v / total) * 100).toFixed(1)}%`;
 
   return (
     <div className="card overflow-hidden">
-      <header className="flex items-center gap-4 border-b border-line-soft px-5 py-4">
-        <div className="grid size-[52px] shrink-0 place-items-center rounded-[14px] bg-accent text-[22px] font-semibold leading-none text-white shadow-[var(--shadow-card)]">
-          {initial}
+      <header className="border-b border-line-soft px-4 py-4 sm:px-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-[18px] font-semibold tracking-tight text-ink">{fullName}</h2>
+            <p className="mt-1 text-[12px] text-ink-3">{isPlan ? "计划单列市 · " : ""}所选时间范围的公开文章结构</p>
+          </div>
+          <div className="shrink-0 rounded-control bg-bg-sunk px-3 py-2 text-right ring-1 ring-inset ring-line-soft">
+            <div className="num text-[18px] font-semibold leading-none text-ink">{fmtNum(total)} <span className="text-[11px] font-normal text-ink-3">篇</span></div>
+            <div className="mt-1 text-[10.5px] text-ink-4">已分类有效文章样本</div>
+          </div>
         </div>
-        <div className="min-w-0">
-          <h2 className="truncate text-[19px] font-semibold tracking-tight text-ink">{fullName}</h2>
-          <p className="mt-1 text-[12.5px] text-ink-3">
-            {isPlan ? "计划单列市 · " : ""}所选时间范围业务画像 · 基于 <span className="num font-semibold text-ink-2">{fmtNum(total)}</span> 篇已分类有效动态归纳
-          </p>
-        </div>
+        <p className="mt-3 text-[11px] leading-relaxed text-ink-4">按公开文章分类统计，反映样本内容分布，不代表监管绩效或工作成效。</p>
       </header>
 
-      <div className="divide-y divide-line-soft px-5">
-        <div className="py-5">
-          <h3 className="text-[13px] font-semibold text-ink">核心业务标签</h3>
-          <div className="mt-4 space-y-2.5 text-center">
-            <div className="flex flex-wrap items-baseline justify-center gap-x-5 gap-y-1">
-              {big.map((c, i) => {
-                // 字号只表示「该局内部谁更重要」：唯一第 1 名最大，达到其一半的为中号，其余常规；并列第一不放大。
-                const isTop = i === 0 && big.length > 1 && big[1]!.n < c.n;
-                const cls = isTop
-                  ? "text-[26px] font-bold leading-tight tracking-tight text-ink"
-                  : c.n / big[0]!.n >= 0.5
-                    ? "text-[18px] font-semibold leading-tight text-accent-ink"
-                    : "text-[15px] leading-tight text-ink-2";
-                return (
-                  <span key={c.key} title={`${c.name} ${c.n} 篇 · ${pct(c.n)}`} className={cls}>
-                    {c.name}
-                  </span>
-                );
-              })}
-            </div>
-            {small.length > 0 && (
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
-                {small.map((c) => (
-                  <span key={c.key} title={`${c.n} 篇 · ${pct(c.n)}`} className="text-[13.5px] text-ink-3">{c.name}</span>
-                ))}
-              </div>
-            )}
-            {topics.length > 0 && (
-              <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 pt-1">
-                {topics.map((t) => (
-                  <span key={t} className="rounded-full bg-bg-sunk px-2 py-0.5 text-[11.5px] text-ink-3 ring-1 ring-inset ring-line-soft">{t}</span>
-                ))}
-              </div>
-            )}
-            <p className="pt-1 text-[10.5px] text-ink-4">字号反映该主类在有效动态中的占比；标签为高频专题/二级标签。</p>
+      <div className="divide-y divide-line-soft px-4 sm:px-5">
+        <div className="py-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <h3 className="text-[13px] font-semibold text-ink">发文较多的业务类别</h3>
+            {peer && <span className="text-[12px] text-ink-3">{shortName} 与 {peerName} 对比</span>}
           </div>
-        </div>
-
-        <div className="py-5">
-          <h3 className="text-[13px] font-semibold text-ink">近期业务布局</h3>
-          <div className="mt-3">
-            <StackedShareBar segments={segs} height={16} />
-            <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-[11.5px] text-ink-3">
-              {segs.map((s) => (
-                <li key={s.label} className="inline-flex items-center gap-1.5">
-                  <span className="size-2 rounded-full" style={{ background: s.color }} />
-                  {s.label}
-                  <span className="num text-ink-2">{pct(s.value)}</span>
+          <ol className="mt-3 grid gap-2 sm:grid-cols-3">
+            {focusCats.map((c, i) => {
+              const peerCount = peerByKey.get(c.key);
+              const difference = peerCount == null ? null : c.n - peerCount;
+              return (
+                <li key={c.key} className="min-w-0 rounded-control bg-bg-sunk px-3 py-2.5 ring-1 ring-inset ring-line-soft">
+                  <div className="flex items-center gap-2">
+                    <span className="num text-[10px] font-semibold text-ink-4">0{i + 1}</span>
+                    <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-ink-2" title={c.name}>{c.name}</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className="num text-[17px] font-semibold text-ink">{fmtNum(c.n)} <span className="text-[10.5px] font-normal text-ink-4">篇</span></span>
+                    <span className="num text-[12px] text-ink-3">占比 {pct(c.n)}</span>
+                    {peer && difference !== null && <span className="num w-full text-[12px] text-ink-3">{peerName} {fmtNum(peerCount)} 篇 · {difference === 0 ? "两局持平" : `${shortName}${difference > 0 ? "多" : "少"} ${fmtNum(Math.abs(difference))} 篇`}</span>}
+                  </div>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ol>
+          {topics.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5" aria-label="高频专题">
+              {topics.map((t) => <span key={t} className="rounded-full bg-bg-sunk px-2 py-0.5 text-[10.5px] text-ink-3 ring-1 ring-inset ring-line-soft">{t}</span>)}
+            </div>
+          )}
+          <p className="mt-2 text-[10.5px] text-ink-4">按已分类文章篇数排序；专题标签来自高频专题。</p>
         </div>
 
         <div className="py-5">
@@ -756,9 +721,9 @@ export function BureauView({ data, ctx }: { data: BureauData; ctx: ViewCtx }) {
 
   return (
     <div className="space-y-4">
-      <Section title="单局画像" hint="下拉切换 35 个监管局，默认厦门；对标局可在同一处切换，雷达/周趋势/专题分布同步生效" actions={
+      <Section title="选择对比机构" actions={
         <div className="flex flex-wrap items-center gap-2">
-          <Select value={selected} onChange={(e) => navigate(ctx.nav.href({ bureau: e.target.value, compare: null }))} className="min-w-[170px]">
+          <Select aria-label="查看监管局" value={selected} onChange={(e) => navigate(ctx.nav.href({ bureau: e.target.value, compare: null }))} className="min-w-[170px]">
             {bureaus.length === 0 && <option value={selected}>{selected}</option>}
             {bureaus.map((b) => <option key={b.code} value={b.code}>{b.name}</option>)}
           </Select>
@@ -787,8 +752,7 @@ export function BureauView({ data, ctx }: { data: BureauData; ctx: ViewCtx }) {
       }>
         <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-ink-3">
           <StatPill label="业务主类" value={fmtNum(segments.filter((s) => s.value > 0).length)} />
-          <StatPill label="已分类有效动态" value={fmtNum(segments.reduce((a, s) => a + s.value, 0))} />
-          <span className="text-[11.5px] text-ink-4">名片、雷达与结构图均基于所选时间范围内已分类的有效动态，未分类文章不计入。</span>
+          <span className="text-[12px] text-ink-3">切换机构可同步对比业务分布、周趋势与专题。</span>
         </div>
         {bureaus.length === 0 && <p className="mt-2 text-[11.5px] text-ink-4">接口未返回监管局列表，切换仅按 URL 参数请求对应画像。</p>}
       </Section>
