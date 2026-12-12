@@ -12,6 +12,8 @@ import { registerIngest } from "./routes/ingest.ts";
 import { registerV1, registerV1Fallbacks } from "./routes/v1.ts";
 import { registerMedia } from "./routes/media.ts";
 import { registerFeeds } from "./routes/feeds.ts";
+import { registerFiscal } from "./routes/fiscal.ts";
+import { registerFiscalViews } from "./routes/fiscal-views.ts";
 import { registerStatic } from "./routes/static.ts";
 import { registerMcp } from "./routes/mcp.ts";
 import { sendProblem } from "./http/respond.ts";
@@ -71,6 +73,8 @@ export async function buildApp(): Promise<FastifyInstance> {
 
   registerIngest(app);
   registerV1(app);
+  registerFiscal(app);
+  registerFiscalViews(app);
   registerMedia(app);
 
   registerFeeds(app);

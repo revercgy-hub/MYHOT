@@ -1,0 +1,1316 @@
+{
+  "$comment": "财政部监管业务画像 · 36 个采集目标 = 35 家监管局 + 1 个主站转载补充源。2026-12-01 实测 35/35 栏目页可用；官方目录只有 35 家（index_2.htm 404），任务书「36 家」按 35+1 对齐。所有 URL 每年至少复核一次。",
+  "version": "1.0",
+  "generated_at": "2026-12-01",
+  "source": "https://www.mof.gov.cn/znjg/jgsz/czbzdfzyb/ (index.htm + index_1.htm)",
+  "defaults": {
+    "window_days": 90,
+    "timezone": "Asia/Shanghai",
+    "request_delay_min_ms": 1500,
+    "request_delay_max_ms": 3000,
+    "max_concurrency": 3,
+    "timeout_ms": 18000,
+    "max_retries": 3,
+    "body_min_chars": 120,
+    "crawl_lookback_days": 7,
+    "similarity_threshold": 0.85,
+    "shard_size": 25
+  },
+  "sources": [
+    {
+      "bureau_code": "xiamen",
+      "bureau_name": "财政部厦门监管局",
+      "short_name": "厦门",
+      "region_group": "华东",
+      "base_url": "https://xm.mof.gov.cn",
+      "list_urls": [
+        "https://xm.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 10,
+      "latest_date": "2026-11-26",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://xm.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://xm.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "fujian",
+      "bureau_name": "财政部福建监管局",
+      "short_name": "福建",
+      "region_group": "华东",
+      "base_url": "https://fj.mof.gov.cn",
+      "list_urls": [
+        "https://fj.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：曾出 non_article_container（selector 仅 16 字符重复标题）。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://fj.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://fj.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "beijing",
+      "bureau_name": "财政部北京监管局",
+      "short_name": "北京",
+      "region_group": "华北",
+      "base_url": "https://bj.mof.gov.cn",
+      "list_urls": [
+        "https://bj.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "2026-12-01 实测：50页/500篇全量，index_50.htm起为空页，终点2023-05-15；正文ok 500/500，0 short 0 failed。 2026-12-01：近90天41篇已由WorkBuddy标注，41/41通过evidence逐字校验，画像状态PROFILED。修复：article_key必须用完整URL的sha1（base64前缀会整源撞车）。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://bj.mof.gov.cn/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "shanghai",
+      "bureau_name": "财政部上海监管局",
+      "short_name": "上海",
+      "region_group": "华东",
+      "base_url": "https://sh.mof.gov.cn",
+      "list_urls": [
+        "https://sh.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://sh.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://sh.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "henan",
+      "bureau_name": "财政部河南监管局",
+      "short_name": "河南",
+      "region_group": "华中",
+      "base_url": "https://ha.mof.gov.cn",
+      "list_urls": [
+        "https://ha.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "域名缩写 ha；勿与海南 hq / 湖南 hn 混淆。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://ha.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://ha.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "hubei",
+      "bureau_name": "财政部湖北监管局",
+      "short_name": "湖北",
+      "region_group": "华中",
+      "base_url": "https://hb.mof.gov.cn",
+      "list_urls": [
+        "https://hb.mof.gov.cn/gzdt2019/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://hb.mof.gov.cn/gzdt2019/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://hb.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "hunan",
+      "bureau_name": "财政部湖南监管局",
+      "short_name": "湖南",
+      "region_group": "华中",
+      "base_url": "https://hn.mof.gov.cn",
+      "list_urls": [
+        "https://hn.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 28,
+      "latest_date": "2026-11-26",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：曾出 identity_mismatch。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://hn.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "综合信息",
+          "list_url": "https://hn.mof.gov.cn/zhxx/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "guangdong",
+      "bureau_name": "财政部广东监管局",
+      "short_name": "广东",
+      "region_group": "华南",
+      "base_url": "https://gd.mof.gov.cn",
+      "list_urls": [
+        "https://gd.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 15,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://gd.mof.gov.cn/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "guangxi",
+      "bureau_name": "财政部广西监管局",
+      "short_name": "广西",
+      "region_group": "华南",
+      "base_url": "https://gx.mof.gov.cn",
+      "list_urls": [
+        "https://gx.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 15,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://gx.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://gx.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "hainan",
+      "bureau_name": "财政部海南监管局",
+      "short_name": "海南",
+      "region_group": "华南",
+      "base_url": "https://hq.mof.gov.cn",
+      "list_urls": [
+        "https://hq.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 15,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "域名缩写 hq（不是 hi）；勿与湖南 hn 混淆。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://hq.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://hq.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "chongqing",
+      "bureau_name": "财政部重庆监管局",
+      "short_name": "重庆",
+      "region_group": "西南",
+      "base_url": "https://cq.mof.gov.cn",
+      "list_urls": [
+        "https://cq.mof.gov.cn/gzdt2019/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 48,
+      "latest_date": "2026-11-26",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://cq.mof.gov.cn/gzdt2019/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://cq.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "sichuan",
+      "bureau_name": "财政部四川监管局",
+      "short_name": "四川",
+      "region_group": "西南",
+      "base_url": "https://sc.mof.gov.cn",
+      "list_urls": [
+        "https://sc.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 11,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://sc.mof.gov.cn/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "ningxia",
+      "bureau_name": "财政部宁夏监管局",
+      "short_name": "宁夏",
+      "region_group": "西北",
+      "base_url": "https://nx.mof.gov.cn",
+      "list_urls": [
+        "https://nx.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 13,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://nx.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://nx.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "qinghai",
+      "bureau_name": "财政部青海监管局",
+      "short_name": "青海",
+      "region_group": "西北",
+      "base_url": "https://qh.mof.gov.cn",
+      "list_urls": [
+        "https://qh.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 15,
+      "latest_date": "2026-11-23",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：曾出 short_body_not_allowed（约 176 字），行序非单调。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://qh.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "shaanxi",
+      "bureau_name": "财政部陕西监管局",
+      "short_name": "陕西",
+      "region_group": "西北",
+      "base_url": "https://sx.mof.gov.cn",
+      "list_urls": [
+        "https://sx.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 12,
+      "latest_date": "2026-11-23",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：TRS 正文缺结构节点，曾判 non_article_container。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://sx.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://sx.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "guizhou",
+      "bureau_name": "财政部贵州监管局",
+      "short_name": "贵州",
+      "region_group": "西南",
+      "base_url": "https://gz.mof.gov.cn",
+      "list_urls": [
+        "https://gz.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-23",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://gz.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://gz.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "gansu",
+      "bureau_name": "财政部甘肃监管局",
+      "short_name": "甘肃",
+      "region_group": "西北",
+      "base_url": "https://gs.mof.gov.cn",
+      "list_urls": [
+        "https://gs.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 10,
+      "latest_date": "2026-11-06",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：列表日/PubDate 9-04 与路径 token 8-21 冲突；栏目在 /gzdt/ 下。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://gs.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://gs.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "qingdao",
+      "bureau_name": "财政部青岛监管局",
+      "short_name": "青岛",
+      "region_group": "华东",
+      "base_url": "https://qd.mof.gov.cn",
+      "list_urls": [
+        "https://qd.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-26",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://qd.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://qd.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "dalian",
+      "bureau_name": "财政部大连监管局",
+      "short_name": "大连",
+      "region_group": "东北",
+      "base_url": "https://dl.mof.gov.cn",
+      "list_urls": [
+        "https://dl.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 10,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://dl.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://dl.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "ningbo",
+      "bureau_name": "财政部宁波监管局",
+      "short_name": "宁波",
+      "region_group": "华东",
+      "base_url": "https://nb.mof.gov.cn",
+      "list_urls": [
+        "https://nb.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://nb.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "财政监管",
+          "list_url": "https://nb.mof.gov.cn/czjg/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "shenzhen",
+      "bureau_name": "财政部深圳监管局",
+      "short_name": "深圳",
+      "region_group": "华南",
+      "base_url": "https://sz.mof.gov.cn",
+      "list_urls": [
+        "https://sz.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 15,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://sz.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "财政预算监管",
+          "list_url": "https://sz.mof.gov.cn/czysjg/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "tianjin",
+      "bureau_name": "财政部天津监管局",
+      "short_name": "天津",
+      "region_group": "华北",
+      "base_url": "https://tj.mof.gov.cn",
+      "list_urls": [
+        "https://tj.mof.gov.cn/gzdt2/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 10,
+      "latest_date": "2026-11-25",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：曾出 identity_mismatch；栏目在 /gzdt2/ 下。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://tj.mof.gov.cn/gzdt2/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "hebei",
+      "bureau_name": "财政部河北监管局",
+      "short_name": "河北",
+      "region_group": "华北",
+      "base_url": "https://he.mof.gov.cn",
+      "list_urls": [
+        "https://he.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 10,
+      "latest_date": "2026-11-23",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://he.mof.gov.cn/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "shanxi",
+      "bureau_name": "财政部山西监管局",
+      "short_name": "山西",
+      "region_group": "华北",
+      "base_url": "https://sn.mof.gov.cn",
+      "list_urls": [
+        "https://sn.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "域名缩写 sn。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://sn.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "inner-mongolia",
+      "bureau_name": "财政部内蒙古监管局",
+      "short_name": "内蒙古",
+      "region_group": "华北",
+      "base_url": "https://nmg.mof.gov.cn",
+      "list_urls": [
+        "https://nmg.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-26",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：曾出 short_body_not_allowed。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://nmg.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://nmg.mof.gov.cn/diaochayanjiu/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "jilin",
+      "bureau_name": "财政部吉林监管局",
+      "short_name": "吉林",
+      "region_group": "东北",
+      "base_url": "https://jl.mof.gov.cn",
+      "list_urls": [
+        "https://jl.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 15,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://jl.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "财政监管",
+          "list_url": "https://jl.mof.gov.cn/czjg/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "heilongjiang",
+      "bureau_name": "财政部黑龙江监管局",
+      "short_name": "黑龙江",
+      "region_group": "东北",
+      "base_url": "https://hlj.mof.gov.cn",
+      "list_urls": [
+        "https://hlj.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 10,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://hlj.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://hlj.mof.gov.cn/dcyjjj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "shandong",
+      "bureau_name": "财政部山东监管局",
+      "short_name": "山东",
+      "region_group": "华东",
+      "base_url": "https://sd.mof.gov.cn",
+      "list_urls": [
+        "https://sd.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-26",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：列表显示日与 URL 路径日不一致；曾出 short_body_not_allowed。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://sd.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "jiangsu",
+      "bureau_name": "财政部江苏监管局",
+      "short_name": "江苏",
+      "region_group": "华东",
+      "base_url": "https://jsz.mof.gov.cn",
+      "list_urls": [
+        "https://jsz.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-16",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "域名缩写 jsz。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://jsz.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://jsz.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "anhui",
+      "bureau_name": "财政部安徽监管局",
+      "short_name": "安徽",
+      "region_group": "华东",
+      "base_url": "https://ah.mof.gov.cn",
+      "list_urls": [
+        "https://ah.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 10,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://ah.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "监管事项",
+          "list_url": "https://ah.mof.gov.cn/jianguanshixiang/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "jiangxi",
+      "bureau_name": "财政部江西监管局",
+      "short_name": "江西",
+      "region_group": "华东",
+      "base_url": "https://jx.mof.gov.cn",
+      "list_urls": [
+        "https://jx.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 15,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://jx.mof.gov.cn/gzdt/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "xinjiang",
+      "bureau_name": "财政部新疆监管局",
+      "short_name": "新疆",
+      "region_group": "西北",
+      "base_url": "https://xj.mof.gov.cn",
+      "list_urls": [
+        "https://xj.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 15,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：列表/PubDate 9-24 与 URL token 7-17 冲突；曾出 identity_mismatch。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://xj.mof.gov.cn/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "zhejiang",
+      "bureau_name": "财政部浙江监管局",
+      "short_name": "浙江",
+      "region_group": "华东",
+      "base_url": "https://zj.mof.gov.cn",
+      "list_urls": [
+        "https://zj.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "监管工作",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 18,
+      "latest_date": "2026-11-30",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "栏目名为「监管工作」而非「工作动态」；10/05 矩阵记录「图片新闻」为另一路，用户当时定首期只做监管工作。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "监管工作",
+          "list_url": "https://zj.mof.gov.cn/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "动态简讯",
+          "list_url": "https://zj.mof.gov.cn/dtjx/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "liaoning",
+      "bureau_name": "财政部辽宁监管局",
+      "short_name": "辽宁",
+      "region_group": "东北",
+      "base_url": "https://ln.mof.gov.cn",
+      "list_urls": [
+        "https://ln.mof.gov.cn/gzdt2/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 20,
+      "latest_date": "2026-11-27",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：URL token 与页面日不同；曾有一次详情 timeout。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://ln.mof.gov.cn/gzdt2/caizhengjiancha/index.htm"
+        },
+        {
+          "name": "调查研究",
+          "list_url": "https://ln.mof.gov.cn/dcyj/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "yunnan",
+      "bureau_name": "财政部云南监管局",
+      "short_name": "云南",
+      "region_group": "西南",
+      "base_url": "https://yn.mof.gov.cn",
+      "list_urls": [
+        "https://yn.mof.gov.cn/caizhengjiancha/index.htm"
+      ],
+      "column_name": "工作动态",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article",
+        ".content"
+      ],
+      "declared_pages": 50,
+      "latest_date": "2026-11-26",
+      "enabled": true,
+      "is_supplement": false,
+      "notes": "10 月矩阵：列表日与 PubDate/可见日不一致（t20260918 一文），日期三源必须并存。",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "工作动态",
+          "list_url": "https://yn.mof.gov.cn/caizhengjiancha/index.htm"
+        }
+      ],
+      "page_cap": 120
+    },
+    {
+      "bureau_code": "mof-central-supplement",
+      "bureau_name": "财政部主站·监管局动态转载补充",
+      "short_name": "主站补充",
+      "region_group": "主站",
+      "base_url": "https://www.mof.gov.cn",
+      "list_urls": [
+        "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/index.htm",
+        "https://www.mof.gov.cn/gkml/diaochayanjiu/index.htm"
+      ],
+      "column_name": "财政新闻/调查研究",
+      "parser_type": "mof_index_v1",
+      "date_selector": "meta[name=PubDate]",
+      "content_selector": ".my_doccontent",
+      "fallback_selectors": [
+        ".TRS_Editor",
+        "#zoom",
+        ".article"
+      ],
+      "declared_pages": null,
+      "latest_date": null,
+      "enabled": true,
+      "is_supplement": true,
+      "notes": "仅采集标题含「监管局」的转载稿，入库时按标题+正文指纹与各局原文合并，保留全部来源；不计入 35 局覆盖数。",
+      "item_filter": "监管局",
+      "verified_at": "2026-12-01",
+      "columns": [
+        {
+          "name": "财政新闻/调查研究",
+          "list_url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/index.htm"
+        },
+        {
+          "name": "财政新闻/调查研究",
+          "list_url": "https://www.mof.gov.cn/gkml/diaochayanjiu/index.htm"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "bureau_count": 35,
+    "supplement_sources": 1,
+    "timezone": "Asia/Shanghai",
+    "official_directory": "https://www.mof.gov.cn/znjg/jgsz/czbzdfzyb/",
+    "note": "35 家监管局为唯一机构主数据；mof-central-supplement 是主站转载聚合来源，is_supplement=true，不计入机构分母"
+  }
+}
