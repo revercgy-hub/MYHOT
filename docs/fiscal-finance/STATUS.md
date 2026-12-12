@@ -1,5 +1,23 @@
 # 项目状态
 
+## 2026-12-12 监管局画像
+
+```text
+CURRENT_BRANCH=feat/fiscal-finance-hot
+CURRENT_SHA=cef37a1e48c75227c722a8ff49d3f8b9b035b81e
+BASE_SHA=589f79eff09470b31ba8a7f1d9eb62d36ff2be6c
+WORKSPACE=D:\AI-work\MYHOT\AIHOT
+STAGE=NAS Staging 公开试运行，监管局画像 Web 更新待部署
+GATE=Gate 2 有界试点通过，Gate 3 CHANGES_REQUIRED，Gate 4/5 待验
+REVIEW=上述 SHA 指代码版本，未改动采集、识别、数据库和 NAS 服务
+BLOCKERS=发布前需核对 NAS 在用版本和前一批日期筛选的 API 依赖
+COMPLETED=地区速览、业务占比、单局对比、全国矩阵排序，类型、构建、Web 测试与三档宽度预览通过
+IN_PROGRESS=现有 NAS 继续运行原版本
+NEXT=核对镜像差异并配套验收 API、Web，复核 /fiscal 与 /all 真实入口
+```
+
+见[监管局画像交接](HANDOFFS/BUREAU_EXPLORER_2026-12-12.md)。
+
 ## 2026-12-12 全部动态历史查阅
 
 ```text
