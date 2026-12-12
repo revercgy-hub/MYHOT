@@ -1,5 +1,6 @@
 // Public pool (/all) with numeric pages, and search in its two orderings.
 import type { PoolResponse, TimelineFilters } from "@aihot/contracts/site";
+import { parsePoolDates } from "@aihot/contracts/site";
 import { beijingDate, beijingMidnight } from "@aihot/contracts/time";
 import { one, sql, withCustomPlans, type Db } from "../db.ts";
 import {
@@ -108,6 +109,8 @@ export interface PoolQuery extends TimelineFilters {
   page?: number;
   topicTags?: string[] | null;
   topicOwnerEntityIds?: string[] | null;
+  from?: string | null;
+  to?: string | null;
   now?: Date;
 }
 
@@ -117,11 +120,18 @@ export async function loadPool(query: PoolQuery): Promise<PoolResponse> {
   const q = query.q?.trim() || null;
   const tab = q && query.tab === "relevance" ? "relevance" : "time";
   const terms = q ? searchTerms(q) : [];
-  const filters = sql`${channelCondition(query.channel)} ${categoryCondition(query.category)} ${tagCondition(query.tag)} ${topicCondition(query.topicTags, query.topicOwnerEntityIds)}`;
+  const dates = parsePoolDates(query.from, query.to);
+  if (!dates) throw new Error("invalid pool dates");
+  // Cast calendar dates in PostgreSQL so the inclusive upper bound also handles 9999-12-31.
+  const filters = sql`
+    ${channelCondition(query.channel)} ${categoryCondition(query.category)} ${tagCondition(query.tag)}
+    ${topicCondition(query.topicTags, query.topicOwnerEntityIds)}
+    ${dates.from ? sql`AND p.timeline_at >= (${dates.from}::date::timestamp AT TIME ZONE 'Asia/Shanghai')` : sql``}
+    ${dates.to ? sql`AND p.timeline_at < ((${dates.to}::date + interval '1 day') AT TIME ZONE 'Asia/Shanghai')` : sql``}`;
   const offset = (page - 1) * POOL_PAGE_SIZE;
   const cap = POOL_MAX_PAGES * POOL_PAGE_SIZE;
   // A fixed clock (tests, replays) never shares cached totals.
-  const filterKey = query.now ? null : JSON.stringify([query.channel, query.category, query.tag, query.topicTags ?? null, query.topicOwnerEntityIds ?? null]);
+  const filterKey = query.now ? null : JSON.stringify([query.channel, query.category, query.tag, query.topicTags ?? null, query.topicOwnerEntityIds ?? null, dates.from, dates.to]);
 
   // Searches go through pool_search (eligible items only): trigram indexes for longer terms, a small
   // table to scan for one- and two-character ones.
@@ -145,6 +155,7 @@ export async function loadPool(query: PoolQuery): Promise<PoolResponse> {
       // can make PostgreSQL scan every toasted body instead. Keep other searches inline so short
       // terms, additional terms and selective publication filters retain their existing plans.
       const splitFields = terms.length === 1 && /[\p{L}\p{N}]{3}/u.test(terms[0]!)
+        && !dates.from && !dates.to
         && (!query.channel || query.channel === "all") && !query.category && !query.tag && !query.topicTags && !query.topicOwnerEntityIds?.length;
       const partScore = terms.reduce(
         (acc, t) => sql`${acc} + (CASE WHEN ${like(sql`ps.direct`, t)} THEN 3 ELSE 0 END) + (CASE WHEN ${like(sql`ps.body`, t)} THEN 1 ELSE 0 END)`,
@@ -197,7 +208,7 @@ export async function loadPool(query: PoolQuery): Promise<PoolResponse> {
       (SELECT max(p.updated_at) FROM publications p WHERE p.eligible) AS updated_at`);
 
   return {
-    filters: { channel: query.channel, category: query.category, tag: query.tag, topic: query.topic ?? null, q, tab },
+    filters: { channel: query.channel, category: query.category, tag: query.tag, topic: query.topic ?? null, q, tab, from: dates.from, to: dates.to },
     items: rows.map(toFeedItemSummary),
     page,
     pageCount: Math.min(POOL_MAX_PAGES, Math.max(1, Math.ceil(total / POOL_PAGE_SIZE))),
