@@ -18,7 +18,7 @@ export async function loader({ request }: { request: Request }) {
 export function meta() {
   return pageMeta({
     title: withSubject("热点榜"),
-    description: `近期${SITE.subject}领域讨论热度最高的 10 个事件：热度指数、趋势与组成热度的公开来源。`,
+    description: `近期${SITE.subject}政策与监管热点，按公开稿件的重要性、时效性、来源和相关报道综合排序。`,
     path: "/hot",
     image: "/og/pages/hot.png",
   });
@@ -29,16 +29,16 @@ export function headers() {
 }
 
 const BADGES: Record<HotEntryView["badges"][number], { label: string; tone: "hot" | "accent" | "amber"; hint: string }> = {
-  surge: { label: "爆", tone: "hot", hint: "讨论快速增加" },
-  new: { label: "新", tone: "accent", hint: "首报 6 小时内" },
-  rising: { label: "发酵中", tone: "amber", hint: "讨论仍在增加" },
+  surge: { label: "爆", tone: "hot", hint: "近 6 小时监测到的相关来源明显增加" },
+  new: { label: "新", tone: "accent", hint: "首次报道时间在 6 小时内" },
+  rising: { label: "发酵中", tone: "amber", hint: "可比监测范围内的排序分上升" },
 };
 
 const RANK_COLOR = ["text-rank-1", "text-rank-2", "text-rank-3"];
 const rankColor = (rank: number) => RANK_COLOR[rank - 1] ?? "text-rank-rest";
 const pad = (rank: number) => String(rank).padStart(2, "0");
 
-/** "TechCrunch、The Verge 等 4 个来源 · 7 位参与者". */
+/** "财政部、央行等 4 个来源 · 8 篇报道". */
 function Voices({ e }: { e: HotEntryView }) {
   const names = e.sourceNames.slice(0, 2).map(shortSourceName);
   return (
@@ -50,7 +50,7 @@ function Voices({ e }: { e: HotEntryView }) {
       </span>
       <span className="mx-1.5 text-line-strong">·</span>
       <span className="whitespace-nowrap">
-        <span className="num">{e.participantCount}</span> 位参与者
+        <span className="num">{e.reportCount}</span> 篇报道
       </span>
     </span>
   );
@@ -84,7 +84,7 @@ function HeatPanel({ e }: { e: HotEntryView }) {
   return (
     <div className="order-first flex aspect-[2/1] flex-col rounded-panel bg-accent-softer p-4 ring-1 ring-inset ring-line-soft xl:order-none xl:aspect-[16/10] dark:bg-accent-soft">
       <div className="flex items-baseline justify-between text-[11.5px] text-ink-4">
-        <span className="font-semibold text-ink-3">24 小时热度</span>
+        <span className="font-semibold text-ink-3">24 小时排序分</span>
         <span>
           峰值 <span className="mono text-ink-2">{Math.round(peak)}</span>
           {peakAt >= 0 && <span> · {peakAt === e.spark.length - 1 ? "当前" : `${e.spark.length - 1 - peakAt} 小时前`}</span>}
@@ -99,7 +99,7 @@ function HeatPanel({ e }: { e: HotEntryView }) {
   );
 }
 
-/** No. 1: the event people are talking about most, with its picture, digest, latest turn and day of heat. */
+/** No. 1: the leading policy or regulatory story, with its picture, digest, latest turn and recent score trend. */
 function Lead({ e }: { e: HotEntryView }) {
   const panel = !e.cover && e.spark.filter((v) => v !== null).length >= 3;
   return (
@@ -107,7 +107,7 @@ function Lead({ e }: { e: HotEntryView }) {
       <div className="flex items-center gap-2.5">
         <span className={`mono text-[12px] font-bold tracking-[0.16em] ${rankColor(e.rank)}`}>NO.{pad(e.rank)}</span>
         <Badges e={e} />
-        <Delta trend={e.trend} pct={e.trendPct} className="ml-auto" />
+        {e.trend !== "unknown" && <Delta trend={e.trend} pct={e.trendPct} className="ml-auto" />}
       </div>
       <div className={`mt-4 grid gap-5 ${e.cover || panel ? "xl:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] xl:gap-7" : ""}`}>
         <div className="min-w-0">
@@ -140,10 +140,12 @@ function Lead({ e }: { e: HotEntryView }) {
           </div>
         </div>
         <div className="flex w-full shrink-0 items-end justify-between gap-5 sm:ml-auto sm:w-auto sm:justify-end">
-          {!panel && <Sparkline values={e.spark} area className="h-10 w-[140px] text-accent" />}
+          {!panel && (e.spark.filter((v) => v !== null).length >= 3
+            ? <Sparkline values={e.spark} area className="h-10 w-[140px] text-accent" />
+            : <span className="w-[140px] text-right text-[11px] text-ink-4" title="最近一篇报道的日期">{monthDayTime(e.latestAt).split(" ")[0]}</span>)}
           <div className="text-right">
             <div className="mono text-[34px] font-semibold leading-none tracking-[-0.03em] text-ink">{Math.round(e.heat)}</div>
-            <div className="mt-1 text-[11.5px] text-ink-4">热度指数</div>
+            <div className="mt-1 text-[11.5px] text-ink-4">综合排序分</div>
           </div>
         </div>
       </div>
@@ -158,7 +160,7 @@ function Runner({ e }: { e: HotEntryView }) {
       <div className="flex items-center gap-2.5">
         <span className={`mono text-[12px] font-bold tracking-[0.16em] ${rankColor(e.rank)}`}>NO.{pad(e.rank)}</span>
         <Badges e={e} />
-        <Delta trend={e.trend} pct={e.trendPct} className="ml-auto" />
+        {e.trend !== "unknown" && <Delta trend={e.trend} pct={e.trendPct} className="ml-auto" />}
       </div>
       <h2 className="mt-2.5 line-clamp-2 text-[16px] font-[650] leading-[1.5] text-ink">
         <StoryLink e={e} className="group-hover:text-accent" />
@@ -169,11 +171,13 @@ function Runner({ e }: { e: HotEntryView }) {
           <Faces participants={e.participants} total={e.participantCount} size={20} />
           <span className="text-[12px] text-ink-4">
             <span className="whitespace-nowrap"><span className="num">{e.sourceCount}</span> 个来源</span> ·{" "}
-            <span className="whitespace-nowrap"><span className="num">{e.participantCount}</span> 位参与者</span>
+            <span className="whitespace-nowrap"><span className="num">{e.reportCount}</span> 篇报道</span>
           </span>
         </div>
         <div className="flex items-end gap-3">
-          <Sparkline values={e.spark} className="h-7 w-[92px] text-accent" />
+          {e.spark.filter((v) => v !== null).length >= 3
+            ? <Sparkline values={e.spark} className="h-7 w-[92px] text-accent" />
+            : <span className="w-[92px] text-right text-[10px] text-ink-4" title="最近一篇报道的日期">{monthDayTime(e.latestAt).split(" ")[0]}</span>}
           <span className="mono text-[24px] font-semibold leading-none tracking-[-0.02em] text-ink">{Math.round(e.heat)}</span>
         </div>
       </div>
@@ -181,11 +185,11 @@ function Runner({ e }: { e: HotEntryView }) {
   );
 }
 
-/** No. 4–10: a row each, with a line of the digest, faces, the day of heat and the index. */
+/** No. 4–10: a row each, with a line of the digest, faces, recent score trend and rank score. */
 function Row({ e }: { e: HotEntryView }) {
   return (
     <li className="group relative grid grid-cols-[30px_minmax(0,1fr)] items-start gap-x-3 px-4 py-3 transition-colors hover:bg-bg-sunk/70 sm:px-5 lg:grid-cols-[44px_minmax(0,1fr)_auto_104px_76px] lg:items-center lg:gap-x-6 lg:px-6 lg:py-3.5 dark:hover:bg-bg-muted/40">
-      <span className={`mono text-[16px] font-semibold leading-[24px] lg:text-[17px] ${rankColor(e.rank)}`} aria-label={`热度排名第 ${e.rank} 位`}>
+      <span className={`mono text-[16px] font-semibold leading-[24px] lg:text-[17px] ${rankColor(e.rank)}`} aria-label={`综合排序第 ${e.rank} 位`}>
         {pad(e.rank)}
       </span>
       <div className="min-w-0">
@@ -201,21 +205,25 @@ function Row({ e }: { e: HotEntryView }) {
         <div className="mt-2 flex items-center gap-2.5 lg:hidden">
           <Faces participants={e.participants} total={e.participantCount} size={20} />
           <span className="text-[12px] text-ink-4">
-            <span className="num">{e.sourceCount}</span> 个来源
+            <span className="num">{e.sourceCount}</span> 个报道来源 · <span className="num">{e.reportCount}</span> 篇报道
           </span>
           <span className="ml-auto flex items-center gap-2">
             <span className="mono text-[17px] font-semibold leading-none text-ink">{Math.round(e.heat)}</span>
-            <Delta trend={e.trend} pct={e.trendPct} />
+            {e.trend !== "unknown" && <Delta trend={e.trend} pct={e.trendPct} />}
           </span>
         </div>
       </div>
       <div className="hidden items-center gap-2.5 lg:flex">
         <Faces participants={e.participants} total={e.participantCount} size={20} />
       </div>
-      <Sparkline values={e.spark} className="hidden h-7 w-[104px] text-accent lg:block" />
+      <div className="hidden lg:block">
+        {e.spark.filter((v) => v !== null).length >= 3
+          ? <Sparkline values={e.spark} className="h-7 w-[104px] text-accent" />
+          : <span className="block w-[104px] text-center text-[10px] text-ink-4" title="最近一篇报道的日期">{monthDayTime(e.latestAt).split(" ")[0]}</span>}
+      </div>
       <div className="hidden flex-col items-end gap-1 lg:flex">
         <span className="mono text-[20px] font-semibold leading-none tracking-[-0.02em] text-ink">{Math.round(e.heat)}</span>
-        <Delta trend={e.trend} pct={e.trendPct} />
+        {e.trend !== "unknown" && <Delta trend={e.trend} pct={e.trendPct} />}
       </div>
     </li>
   );
@@ -235,25 +243,25 @@ export default function HotPage() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-hot opacity-30" />
               <span className="relative inline-flex size-2 rounded-full bg-hot" />
             </span>
-            实时热度
+            近期政策与监管热点
           </div>
           <h1 className="mt-1.5 text-[24px] font-bold leading-[1.3] tracking-[-0.01em] text-ink lg:text-[26px]">{withSubject("热点榜")}</h1>
-          <p className="mt-1.5 text-[13.5px] text-ink-3">过去 {hot.windowHours % 24 ? `${hot.windowHours} 小时` : `${hot.windowHours / 24} 天`}，{SITE.subject}领域讨论热度最高的 {hot.entries.length || 10} 件事</p>
+          <p className="mt-1.5 text-[13.5px] text-ink-3">近 {hot.windowHours % 24 ? `${hot.windowHours} 小时` : `${hot.windowHours / 24} 天`}监测到的相关公开稿件，综合排序前 {hot.entries.length || 10} 条</p>
         </div>
         {hot.computedAt && (
           <p className="text-[12px] text-ink-4">
-            <span className="num">{monthDayTime(hot.computedAt)}</span> 更新 · 按讨论热度排序
+            <span className="num">{monthDayTime(hot.computedAt)}</span> 更新 · 按稿件综合排序
           </p>
         )}
       </header>
 
       {!lead ? (
         <div className="card rounded-sheet">
-          <EmptyState title="暂时没有热点">还没有足够多来源共同讨论的事件。</EmptyState>
+          <EmptyState title="暂时没有热点">当前监测窗口内还没有符合条件的政策与监管稿件。</EmptyState>
         </div>
       ) : (
         <>
-          <section aria-label="热度前三" className="grid gap-3 lg:grid-cols-12 lg:gap-4">
+          <section aria-label="综合排序前三" className="grid gap-3 lg:grid-cols-12 lg:gap-4">
             <div className="grid lg:col-span-7 lg:row-span-2 xl:col-span-8">
               <Lead e={lead} />
             </div>
@@ -270,7 +278,7 @@ export default function HotPage() {
                 <h2 className="text-[15px] font-semibold text-ink">
                   继续看 <span className="num font-normal text-ink-4">No.{pad(others[0]!.rank)}–{pad(others[others.length - 1]!.rank)}</span>
                 </h2>
-                <span className="hidden text-[12px] text-ink-4 lg:block">参与者 · 24 小时走势 · 热度指数</span>
+                <span className="hidden text-[12px] text-ink-4 lg:block">报道来源 · 最近报道或走势 · 综合排序分</span>
               </div>
               <ol className="card divide-y divide-line-soft overflow-hidden">
                 {others.map((e) => (
@@ -285,7 +293,7 @@ export default function HotPage() {
       <details className="disclosure group/method mt-8 text-[12px] text-ink-4">
         <summary className="flex items-center gap-1.5 py-1 transition-colors hover:text-ink-2">
           <IconInfo size={15} />
-          热度是怎么算的？
+          排序依据与范围
           <span className="ml-auto inline-flex items-center gap-0.5">
             <span className="group-open/method:hidden">了解榜单</span>
             <span className="hidden group-open/method:inline">收起</span>
@@ -293,10 +301,10 @@ export default function HotPage() {
           </span>
         </summary>
         <div className="max-w-[760px] space-y-2 pb-2 pl-[21px] pt-2 leading-[1.75] text-ink-3">
-          <p>热度来自参与同一事件的独立账号与机构，重复采集只算一次，并按 24 小时半衰期衰减。它衡量讨论活跃程度，不是报道质量评分。</p>
-          <p>统计窗口以本期榜单为准。趋势只比较持续覆盖的同一组信源；它反映我们的监测范围，不代表全网人数。缺少可比历史时，不展示趋势线。</p>
+          <p>榜单覆盖本期窗口内监测到的政策与监管类公开稿件，按稿件重要性（已放行精选及评分）、时效性、来源和相关报道综合排序。稿件的分值每 5 天减半。同一来源重复发文只取最高分，其他来源合计最多加成 40%。</p>
+          <p>窗口为近 {hot.windowHours % 24 ? `${hot.windowHours} 小时` : `${hot.windowHours / 24} 天`}。榜单反映本站公开来源的监测结果，不是全网指数。趋势只在有足够可比历史数据时展示，否则显示最近报道日期。</p>
           <p>
-            信源名单只展示可公开阅读的报道来源；讨论参与者还包括只计入热度的账号与机构。同一机构的多个渠道可能合并计数，因此参与者不一定多于信源数。点击事件可查看各方报道与观点。
+            来源及报道数量根据本站监测到的关联来源和可见公开报道统计，不代表全网发文量。点击事件可查看摘要、相关报道与来源原文。
           </p>
           <dl className="flex flex-wrap gap-x-5 gap-y-1.5 pt-1">
             {Object.values(BADGES).map((b) => (

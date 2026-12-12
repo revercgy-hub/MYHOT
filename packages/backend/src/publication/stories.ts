@@ -9,6 +9,7 @@ import { storyStatusFor } from "../events/digest.ts";
 import { itemUrl, storyApiUrl, storyUrl } from "./links.ts";
 import { SITE } from "@aihot/industry/site";
 import { bodyReadinessHoldSql } from "../content/body-readiness.ts";
+import { API_ITEM_COLUMNS, API_ITEM_FROM, listedCondition } from "./items.ts";
 
 export type StoryLookup = { kind: "found"; storyId: number; publicId: string } | { kind: "merged"; target: string } | { kind: "not_found" };
 
@@ -231,14 +232,22 @@ export async function loadHot(): Promise<HotResponse> {
   const ranking = await latestHotRanking();
   if (!ranking) return { computedAt: null, ruleVersion: null, windowHours: 48, entries: [] };
   const at = new Date(ranking.computedAt);
-  const [sparks, covers, extras] = await Promise.all([
+  // Document clusters have no story digest. Read their public summaries at
+  // request time so a withdrawal or a body hold also takes effect here.
+  const reps = ranking.entries.flatMap((e) => !e.storyId && e.representativeItemId ? [e.representativeItemId] : []);
+  const [sparks, covers, extras, articles] = await Promise.all([
     sparklines(
       ranking.entries.map((e) => e.storyId),
       at,
     ),
     hotCovers(ranking.id, ranking.entries, at),
     rankingExtras(ranking),
+    reps.length ? sql<{ id: string; summary: string | null }[]>`
+      SELECT ${API_ITEM_COLUMNS} ${API_ITEM_FROM}
+      WHERE p.article_id = ANY(${reps}::text[]) AND p.eligible AND ${listedCondition(new Date())}
+        AND (NOT p.selected OR p.visible_after <= now())` : [],
   ]);
+  const summaries = new Map(articles.map((a) => [a.id, a.summary]));
   return {
     computedAt: ranking.computedAt,
     ruleVersion: ranking.ruleVersion,
@@ -264,7 +273,7 @@ export async function loadHot(): Promise<HotResponse> {
         representative: e.representativeItemId ? { id: e.representativeItemId, url: e.representativeUrl ?? "", sourceName: e.representativeSource ?? "" } : null,
         participants: extras.participants(e),
         spark: sparks.get(e.storyId) ?? [],
-        summary: text.summary,
+        summary: text.summary ?? (e.representativeItemId ? summaries.get(e.representativeItemId) ?? null : null),
         latest: text.latest,
         cover: picture && coverUrl ? { url: coverUrl, srcSet: proxiedImageSet(picture.url, "hero") ?? undefined, width: picture.width, height: picture.height } : null,
       };
