@@ -34,11 +34,11 @@ export function monthRange(key: string): [string, string] {
   return [`${key}-01`, ymd(new Date(Date.UTC(y, m, 0)))];
 }
 
-/** "这一天的 4 件 AI 大事" / "本周的 12 件 AI 大事" / "8 月的 20 件 AI 大事". */
+/** A fallback headline for an issue without an editorial lead. */
 export function headline(kind: ReportKind, key: string, count: number): string {
-  if (kind === "daily") return `这一天的 ${count} 件 AI 大事`;
-  if (kind === "weekly") return `本周的 ${count} 件 AI 大事`;
-  return `${Number(key.slice(5, 7))} 月的 ${count} 件 AI 大事`;
+  if (kind === "daily") return `本期 ${count} 条${SITE.subject}要闻`;
+  if (kind === "weekly") return `本周 ${count} 条${SITE.subject}要闻`;
+  return `${Number(key.slice(5, 7))} 月 ${count} 条${SITE.subject}要闻`;
 }
 
 /** "09.16" for a story inside a week or month. */
@@ -144,7 +144,7 @@ export function metricItems(metrics: Record<string, number>): Array<{ value: num
 
 /** "前一日 · 9月25日", "上一期 · 第 37 周", "下一期 · 7 月". */
 export function neighbourLabel(kind: ReportKind, key: string, direction: "prev" | "next"): string {
-  if (kind === "daily") return `${direction === "prev" ? "前一日" : "后一日"} · ${dayLabel(key)}`;
+  if (kind === "daily") return `${direction === "prev" ? "上一期" : "下一期"} · ${dayLabel(key)}`;
   const which = direction === "prev" ? "上一期" : "下一期";
   return kind === "weekly" ? `${which} · 第 ${Number(key.slice(6))} 周` : `${which} · ${Number(key.slice(5, 7))} 月`;
 }

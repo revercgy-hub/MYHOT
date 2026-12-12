@@ -46,7 +46,7 @@ function roleOf(kind: string, firstParty: boolean): string {
   return "媒体";
 }
 
-export async function candidates(start: Date, end: Date): Promise<Candidate[]> {
+export async function candidates(start: Date, end: Date, options: { includeBackfill?: boolean; byRelease?: boolean } = {}): Promise<Candidate[]> {
   const rows = await sql<{
     id: string; title: string; summary: string | null; url: string; category: string | null; score: number | null; first_party: boolean;
     source_id: string; source_name: string; source_kind: string; fact_public_id: string | null; story_public_id: string | null; at: Date; backfill: boolean;
@@ -55,8 +55,13 @@ export async function candidates(start: Date, end: Date): Promise<Candidate[]> {
            s.kind AS source_kind, f.public_id AS fact_public_id, st.public_id::text AS story_public_id, p.timeline_at AS at, p.backfill
     FROM publications p JOIN sources s ON s.id = p.source_id
     LEFT JOIN facts f ON f.id = p.fact_id LEFT JOIN stories st ON st.id = f.story_id
-    WHERE p.visibility = 'public' AND p.selected AND NOT p.backfill AND p.timeline_at >= ${start} AND p.timeline_at < ${end}
-      AND p.visible_after <= ${end}`;
+    WHERE p.visibility = 'public' AND p.eligible AND p.selected
+      AND (${options.includeBackfill === true} OR NOT p.backfill)
+      AND p.timeline_at < ${end}
+      AND (p.timeline_at >= ${start} OR (${options.byRelease === true} AND p.visible_after >= ${start}))
+      AND (NOT ${options.byRelease === true} OR p.visible_after < ${end})
+      AND p.visible_after <= LEAST(${end}::timestamptz, now())
+    ORDER BY p.article_id`;
   // One entry per fact: first-party first, then score.
   const byFact = new Map<string, Candidate>();
   for (const r of rows) {
@@ -73,12 +78,12 @@ export async function candidates(start: Date, end: Date): Promise<Candidate[]> {
 }
 
 /** Facts and items already covered by recent editions are not repeated. */
-async function recentlyCovered(kind: "daily", before: string, days = 7): Promise<Set<string>> {
+export async function recentlyCovered(kind: "daily", before: string, days = 7): Promise<Set<string>> {
   const rows = await sql<{ content: Record<string, any> }[]>`
     SELECT content FROM reports WHERE kind = ${kind} AND key < ${before} AND key >= ${addDays(before, -days)}`;
   const out = new Set<string>();
   for (const r of rows) {
-    for (const s of r.content.sections ?? []) for (const it of s.items ?? []) {
+    for (const it of [...(r.content.sections ?? []).flatMap((s: any) => s.items ?? []), ...(r.content.flashes ?? [])]) {
       if (it.itemId) out.add(`a:${it.itemId}`);
       if (it.factId) out.add(it.factId);
       if (it.clusterId) out.add(`c:${it.clusterId}`);

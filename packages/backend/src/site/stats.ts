@@ -1,3 +1,4 @@
+import { dailyHasEntries } from "../publication/reports.ts";
 // Figures for the about page: how much the site covers, counted from the public read layer and kept for
 // ten minutes per process (the page itself is cached for five); an older copy is served while the
 // counts are read again, so no reader waits for the full-table counts.
@@ -18,20 +19,21 @@ export function loadSiteStats(): Promise<SiteStats> {
 }
 
 async function querySiteStats(now: Date): Promise<SiteStats> {
+  const represented = sql`EXISTS (SELECT 1 FROM publications p WHERE p.source_id = sources.id AND p.eligible AND p.visibility = 'public' AND (NOT p.selected OR p.visible_after <= ${now}))`;
   const dayAgo = new Date(now.getTime() - 24 * 3600_000);
   const [[row], kinds, sample, latest] = await Promise.all([
     sql<Array<Omit<SiteStats, "sourceKinds" | "day" | "sampleSources" | "latest"> & { collected: number; selectedDay: number }>>`
-      SELECT (SELECT count(*) FROM sources WHERE enabled)::int AS sources,
-             (SELECT count(*) FROM sources WHERE enabled AND participation_mode = 'hot_signal')::int AS "heatOnlySources",
+      SELECT (SELECT count(*) FROM sources WHERE ${represented})::int AS sources,
+             (SELECT count(*) FROM sources WHERE ${represented} AND participation_mode = 'hot_signal')::int AS "heatOnlySources",
              (SELECT count(*) FROM publications p WHERE p.visibility <> 'withdrawn')::int AS items,
              (SELECT count(*) FROM publications p WHERE ${selectedCondition(now)})::int AS selected,
-             (SELECT count(*) FROM reports WHERE kind = 'daily')::int AS dailies,
+             (SELECT count(*) FROM reports WHERE kind = 'daily' AND ${dailyHasEntries})::int AS dailies,
              (SELECT count(*) FROM publications p WHERE p.visibility <> 'withdrawn' AND p.discovered_at > ${dayAgo})::int AS collected,
              (SELECT count(*) FROM publications p WHERE ${selectedCondition(now)} AND p.timeline_at > ${dayAgo})::int AS "selectedDay"`,
-    sql<{ kind: string; n: number }[]>`SELECT kind, count(*)::int AS n FROM sources WHERE enabled GROUP BY kind`,
+    sql<{ kind: string; n: number }[]>`SELECT kind, count(*)::int AS n FROM sources WHERE ${represented} GROUP BY kind`,
     // A shuffle that holds for the day, so the river keeps its sources between visits.
     sql<{ name: string; kind: string; heat_only: boolean }[]>`
-      SELECT name, kind, participation_mode = 'hot_signal' AS heat_only FROM sources WHERE enabled
+      SELECT name, kind, participation_mode = 'hot_signal' AS heat_only FROM sources WHERE ${represented}
       ORDER BY md5(id::text || ${now.toISOString().slice(0, 10)}) LIMIT ${SAMPLE}`,
     sql<{ id: string; title: string; source: string }[]>`
       SELECT p.article_id AS id, p.title, s.name AS source FROM publications p JOIN sources s ON s.id = p.source_id

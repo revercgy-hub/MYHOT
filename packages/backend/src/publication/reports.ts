@@ -6,6 +6,7 @@ import { cached, type Cached } from "../lib/cache.ts";
 import { proxiedImage, proxiedImageSet } from "../media/imgproxy.ts";
 import { dailyUrl, itemUrl, siteUrl } from "./links.ts";
 import { SITE, withSubject } from "@aihot/industry/site";
+import { dailySectionLabel, normalizeDailyLead } from "../reports/daily-format.ts";
 
 export type { ReportKind };
 
@@ -59,6 +60,8 @@ export async function unavailableIds(ids: string[]): Promise<Set<string>> {
   return new Set(rows.map((r) => r.id));
 }
 
+export const dailyHasEntries = sql`(jsonb_path_exists(content, '$.sections[*].items[*]') OR jsonb_path_exists(content, '$.flashes[*]'))`;
+
 /** Directory/feed metadata only: citation summaries and full report prose stay in the detail read. */
 export async function reportIndexRows(kind: ReportKind, limit: number) {
   return sql<{ key: string; content: Record<string, any>; generated_at: Date }[]>`
@@ -67,10 +70,11 @@ export async function reportIndexRows(kind: ReportKind, limit: number) {
       CASE WHEN kind = 'daily' THEN 'sections' ELSE 'themes' END,
       jsonb_build_array(jsonb_build_object(CASE WHEN kind = 'daily' THEN 'items' ELSE 'storyRefs' END,
         (SELECT coalesce(jsonb_agg(jsonb_build_object('itemId', item->'itemId', 'title', item->'title') ORDER BY ord), '[]'::jsonb)
-         FROM jsonb_array_elements(jsonb_path_query_array(content,
-           CASE WHEN kind = 'daily' THEN '$.sections[*].items[*]'::jsonpath ELSE '$.themes[*].storyRefs[*]'::jsonpath END
-         )) WITH ORDINALITY AS cited(item, ord))))) AS content
-    FROM reports WHERE kind = ${kind} ORDER BY key DESC LIMIT ${limit}`;
+         FROM jsonb_array_elements(CASE WHEN kind = 'daily' THEN
+           jsonb_path_query_array(content, '$.sections[*].items[*]') || jsonb_path_query_array(content, '$.flashes[*]')
+           ELSE jsonb_path_query_array(content, '$.themes[*].storyRefs[*]') END
+         ) WITH ORDINALITY AS cited(item, ord))))) AS content
+    FROM reports WHERE kind = ${kind} AND (kind <> 'daily' OR ${dailyHasEntries}) ORDER BY key DESC LIMIT ${limit}`;
 }
 
 /**
@@ -190,13 +194,14 @@ function readingMinutes(text: string): number {
 
 async function neighbors(kind: ReportKind, key: string): Promise<{ prev: string | null; next: string | null }> {
   const [row] = await sql<{ prev: string | null; next: string | null }[]>`
-    SELECT (SELECT key FROM reports WHERE kind = ${kind} AND key < ${key} ORDER BY key DESC LIMIT 1) AS prev,
-      (SELECT key FROM reports WHERE kind = ${kind} AND key > ${key} ORDER BY key ASC LIMIT 1) AS next`;
+    SELECT (SELECT key FROM reports WHERE kind = ${kind} AND key < ${key} AND (kind <> 'daily' OR ${dailyHasEntries}) ORDER BY key DESC LIMIT 1) AS prev,
+      (SELECT key FROM reports WHERE kind = ${kind} AND key > ${key} AND (kind <> 'daily' OR ${dailyHasEntries}) ORDER BY key ASC LIMIT 1) AS next`;
   return { prev: row?.prev ?? null, next: row?.next ?? null };
 }
 
 export async function loadReport(kind: ReportKind, key: string): Promise<ReportDetail | null> {
-  const [r] = await sql<ReportRow[]>`SELECT kind, key, window_start, window_end, content, generated_at, revision FROM reports WHERE kind = ${kind} AND key = ${key}`;
+  const [r] = await sql<ReportRow[]>`SELECT kind, key, window_start, window_end, content, generated_at, revision
+    FROM reports WHERE kind = ${kind} AND key = ${key} AND (kind <> 'daily' OR ${dailyHasEntries})`;
   if (!r) return null;
   const c = r.content;
   const rawItems: Array<Record<string, any>> = [
@@ -208,7 +213,7 @@ export async function loadReport(kind: ReportKind, key: string): Promise<ReportD
   const cite = (raw: Record<string, any>) => citationFrom(raw, avail);
 
   const sections = kind === "daily"
-    ? (c.sections ?? []).map((s: any) => ({ label: String(s.label), summary: null, items: (s.items ?? []).map(cite) }))
+    ? (c.sections ?? []).map((s: any) => ({ label: dailySectionLabel(String(s.label ?? "")), summary: null, items: (s.items ?? []).map(cite) }))
     : (c.themes ?? []).map((t: any) => ({ label: String(t.heading), summary: t.summary ?? null, items: (t.storyRefs ?? []).map(cite) }));
   const labelled: Array<ReportCitation & { label: string }> = sections.flatMap((s: { label: string; items: ReportCitation[] }) => s.items.map((i) => ({ ...i, label: s.label })));
   // Weekly and monthly reports carry the editor's reading order across themes.
@@ -222,12 +227,14 @@ export async function loadReport(kind: ReportKind, key: string): Promise<ReportD
   const highlights = highlightIds.length
     ? highlightIds.map((id) => all.find((x: ReportCitation) => x.itemId === id)).filter((x): x is ReportCitation => !!x)
     : all.slice(0, 3);
-  const text = [c.lead?.leadParagraph ?? "", c.overview ?? "", ...all.map((i: ReportCitation) => `${i.title}${i.summary ?? ""}`)].join("");
+  const lead = kind === "daily"
+    ? normalizeDailyLead(c.lead, [...all, ...(c.flashes ?? []).map(cite)].find((i) => i.available)?.title)
+    : c.lead ?? (periodicHeadline(c) ? { title: periodicHeadline(c)!, leadParagraph: String(c.overview ?? "") } : null);
+  const text = [lead?.leadParagraph ?? "", c.overview ?? "", ...all.map((i: ReportCitation) => `${i.title}${i.summary ?? ""}`)].join("");
   // A weekly or monthly's picture comes from its first highlight and is captioned with that story.
-  const leadItem = kind === "daily" ? leadItemOf(c.lead?.title, highlights, all) : (highlights[0] ?? all[0]);
+  const leadItem = kind === "daily" ? leadItemOf(lead?.title, highlights, all) : (highlights[0] ?? all[0]);
   const [{ prev, next }, picture] = await Promise.all([neighbors(kind, key), leadItem?.itemId && leadItem.available ? leadCover(leadItem.itemId) : null]);
   const cover = picture && leadItem ? { ...picture, caption: kind === "daily" ? null : leadItem.title } : null;
-  const headline = kind === "daily" ? null : periodicHeadline(c);
   const title = kind === "daily" ? `${withSubject("日报")} · ${key}` : String(c.title ?? (kind === "weekly" ? `${SITE.name} 周报 · ${key}` : `${SITE.name} 月报 · ${key}`));
   return {
     kind,
@@ -237,7 +244,8 @@ export async function loadReport(kind: ReportKind, key: string): Promise<ReportD
     windowEnd: r.window_end.toISOString(),
     generatedAt: r.generated_at.toISOString(),
     revision: r.revision,
-    lead: c.lead ?? (headline ? { title: headline, leadParagraph: String(c.overview ?? "") } : null),
+    editionNote: typeof c.editionNote === "string" ? c.editionNote : undefined,
+    lead,
     overview: c.overview ?? null,
     highlights,
     sections,
@@ -302,7 +310,7 @@ export async function v1Dailies(limit: number) {
       date: r.key,
       generatedAt: r.generated_at.toISOString(),
       leadTitle: reportHeadline(r.content, "daily", gone),
-      leadParagraph: r.content.lead?.leadParagraph ?? null,
+      leadParagraph: normalizeDailyLead(r.content.lead)?.leadParagraph ?? null,
       links: { aihot: url },
       attribution: attribution(url),
     };
@@ -312,8 +320,10 @@ export async function v1Dailies(limit: number) {
 
 export async function v1Daily(date: string | "latest") {
   const [r] = date === "latest"
-    ? await sql<ReportRow[]>`SELECT kind, key, window_start, window_end, content, generated_at, revision FROM reports WHERE kind = 'daily' ORDER BY key DESC LIMIT 1`
-    : await sql<ReportRow[]>`SELECT kind, key, window_start, window_end, content, generated_at, revision FROM reports WHERE kind = 'daily' AND key = ${date}`;
+    ? await sql<ReportRow[]>`SELECT kind, key, window_start, window_end, content, generated_at, revision FROM reports
+        WHERE kind = 'daily' AND ${dailyHasEntries} ORDER BY key DESC LIMIT 1`
+    : await sql<ReportRow[]>`SELECT kind, key, window_start, window_end, content, generated_at, revision FROM reports
+        WHERE kind = 'daily' AND key = ${date} AND ${dailyHasEntries}`;
   if (!r) return null;
   const c = r.content;
   const raw = [...(c.sections ?? []).flatMap((s: any) => s.items ?? []), ...(c.flashes ?? [])];
@@ -325,14 +335,15 @@ export async function v1Daily(date: string | "latest") {
     schemaVersion: 1 as const,
     report: {
       date: r.key,
+      editionNote: typeof c.editionNote === "string" ? c.editionNote : undefined,
       generatedAt: r.generated_at.toISOString(),
       windowStart: r.window_start.toISOString(),
       windowEnd: r.window_end.toISOString(),
       links: { aihot: url },
       attribution: attribution(url),
-      lead: c.lead ? { title: String(c.lead.title), leadParagraph: String(c.lead.leadParagraph) } : null,
+      lead: normalizeDailyLead(c.lead, raw.find(ok)?.title),
       sections: (c.sections ?? []).map((s: any) => ({
-        label: String(s.label),
+        label: dailySectionLabel(String(s.label ?? "")),
         items: (s.items ?? []).filter(ok).map((i: any) => ({
           title: String(i.title),
           summary: String(i.summary ?? ""),
