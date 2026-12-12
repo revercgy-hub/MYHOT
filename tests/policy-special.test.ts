@@ -99,6 +99,19 @@ test("central economic work conference special returns eligible public policy it
     assert.equal(entry.url, `https://example.org/${T}/${name}`);
   }
   assert.ok(!JSON.stringify(response.body).includes("内部匹配标记"));
+  const demand = await item("demand", "辽宁监管局督导财政金融协同促内需政策落地", "2026-12-11T05:00:00.000Z");
+  const index = await api("/api/site/specials");
+  assert.equal(index.status, 200);
+  assert.deepEqual(index.body.specials.map((s: { slug: string }) => s.slug), ["fiscal-finance-demand-2026", SLUG]);
+  const [policy, meeting] = index.body.specials;
+  assert.equal(policy.count, 1);
+  assert.equal(policy.latest.title, "辽宁监管局督导财政金融协同促内需政策落地");
+  assert.equal(meeting.count, expected.size);
+  assert.equal(meeting.latest.title, "专家解读中央经济工作会议");
+  assert.equal(meeting.latest.timelineAt, "2026-12-11T04:00:00.000Z");
+  assert.ok(!JSON.stringify(index.body).includes("内部匹配标记"));
+  await sql`UPDATE publications SET visibility = 'withdrawn' WHERE article_id = ${demand}`;
+  assert.deepEqual((await api("/api/site/specials")).body.specials, [meeting]);
   for (const id of [mentionOnly, incidental, prior, nonEligible, unreleased, nonPublic]) {
     assert.equal(byId.has(id), false, `unexpected excluded item ${id}`);
   }

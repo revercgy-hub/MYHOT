@@ -16,7 +16,7 @@ import { loadContact, loadMakerAvatar } from "@aihot/backend/site/contact";
 import { loadSiteStats } from "@aihot/backend/site/stats";
 import { itemAvailability } from "@aihot/backend/publication/availability";
 import { listTopicSummaries, loadTopicFilter, loadTopicPage } from "@aihot/backend/publication/topics";
-import { loadPolicySpecial } from "@aihot/backend/publication/policy-specials";
+import { listPolicySpecialSummaries, loadPolicySpecial } from "@aihot/backend/publication/policy-specials";
 import { registerFeedback } from "./feedback.ts";
 
 import { loadHot, loadStoryDetail, resolveStory } from "@aihot/backend/publication/stories";
@@ -183,6 +183,10 @@ export function registerSite(app: FastifyInstance) {
     const data = await loadPolicySpecial((req.params as { slug: string }).slug);
     if (!data) return sendProblem(req, reply, { status: 404, code: "not_found", detail: "special not found" });
     return sendJsonWithEtag(req, reply, data, { etagPrefix: "special", cacheControl: "public, max-age=0, s-maxage=60" });
+  }));
+
+  app.get("/api/site/specials", siteHandler(async (req, reply) => {
+    return sendJsonWithEtag(req, reply, { specials: await listPolicySpecialSummaries() }, { etagPrefix: "specials", cacheControl: "public, max-age=0, s-maxage=60" });
   }));
 
   app.get("/api/site/topics", siteHandler(async (req, reply) => {

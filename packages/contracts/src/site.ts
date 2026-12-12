@@ -135,6 +135,16 @@ export interface PolicySpecialPage {
   }>;
 }
 
+export interface PolicySpecialSummary {
+  slug: string;
+  name: string;
+  description: string;
+  from: string;
+  to: string;
+  count: number;
+  latest: { title: string; timelineAt: string };
+}
+
 export interface PoolResponse {
   filters: TimelineFilters & { q: string | null; tab: "time" | "relevance"; from?: string | null; to?: string | null };
   items: FeedItemSummary[];
