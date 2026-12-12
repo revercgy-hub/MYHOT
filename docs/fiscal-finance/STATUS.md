@@ -1,5 +1,23 @@
 # 项目状态
 
+## 2026-12-12 全部动态历史查阅
+
+```text
+CURRENT_BRANCH=feat/fiscal-finance-hot
+CURRENT_SHA=6349fb9670a12c2fbca80506440eeac5978bdcb0
+BASE_SHA=589f79eff09470b31ba8a7f1d9eb62d36ff2be6c
+WORKSPACE=D:\AI-work\MYHOT\AIHOT
+STAGE=NAS Staging 公开试运行，本轮框架代码待部署
+GATE=Gate 2 有界试点通过，Gate 3 CHANGES_REQUIRED，Gate 4/5 待验
+REVIEW=SHA 指代码提交。采集和识别归 WorkBuddy，本轮仅调整公开读取层和读者页面。
+BLOCKERS=本地服务启动命令被自动审批拦截，真实端口 smoke 未完成。既有精选复验仍待处理。
+COMPLETED=日期范围浏览、筛选计数、搜索失败重试、隔离数据库回归与构建后进程内验证
+IN_PROGRESS=保留现有 NAS 版本，待 Web 与 API 配套验收
+NEXT=核对运行镜像与仓库差异，先验 API 再验 Web，检查反代缓存与移动端日期控件
+```
+
+见[日期浏览交接](HANDOFFS/ARCHIVE_DATES_2026-12-12.md)。
+
 ## 2026-12-12 修订修复后
 
 ```text
